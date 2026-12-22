@@ -217,7 +217,7 @@ javac -version
 mvn -version
 ```
 
-### 4. 构建 UFA-EpiTree 1.0
+### 4. 构建 UFA-EpiTree
 
 首次运行、更新代码、移动仓库或更换系统后执行。看到 `BUILD SUCCESS` 后再启动。
 
@@ -226,7 +226,7 @@ cd "$CgbRoot/UFA-EpiTree" &&
 mvn clean package dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
 ```
 
-### 5. 启动 UFA-EpiTree 1.0
+### 5. 启动 CGB 1.0
 
 下次打开终端，若未保存路径，先设置 `CgbRoot`。代码和路径未变时，执行第 3 步后可直接启动。
 
@@ -238,9 +238,9 @@ java -Xmx16g -cp "target/ufa-epitree-1.0.0.jar:$deps" egps.plugin.unified.SarsCo
 
 在图形界面中选择本机的数据包，主窗口显示数据即启动成功。
 
-### 6. 命令行流程（testFiles）
+### 6. 构建 UFA-EpiTree
 
-下面 4 条命令对应 UFA 命令行流程的步骤 1–4。`testFiles/fastaDir/` 只包含步骤 1、2 使用的 `denovod1.fas`；`append1.fas` 留在 `testFiles/` 中，供步骤 4 使用。两个 fasta 都含参考序列 `NC_045512`，不要混放在 `-fastaDir` 中。命令输出直接写入 `testFiles/`，不创建其他目录。
+`testFiles/fastaDir/` 只包含步骤 1、2 使用的 `denovod1.fas`；`append1.fas` 留在 `testFiles/` 中，供步骤 4 使用。两个 fasta 都含参考序列 `NC_045512`，不要混放在 `-fastaDir` 中。命令输出直接写入 `testFiles/`，不创建其他目录。
 
 先完成上面的构建并生成 `UFA-EpiTree/target/classpath.txt`，且当前 `java -version` 为 1.8；`-Xmx8g` 可按机器内存调整。
 
