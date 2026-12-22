@@ -1,0 +1,38 @@
+[
+  {
+    "currentColorHexString": "#ccedd2",
+    "defaultColorHexString": "#ccedd2",
+    "from": 0,
+    "to": 20
+  },
+  {
+    "currentColorHexString": "#94d3ac",
+    "defaultColorHexString": "#94d3ac",
+    "from": 20,
+    "to": 40
+  },
+  {
+    "currentColorHexString": "#52de97",
+    "defaultColorHexString": "#52de97",
+    "from": 40,
+    "to": 60
+  },
+  {
+    "currentColorHexString": "#32afa9",
+    "defaultColorHexString": "#32afa9",
+    "from": 60,
+    "to": 80
+  },
+  {
+    "currentColorHexString": "#018383",
+    "defaultColorHexString": "#018383",
+    "from": 80,
+    "to": 100
+  },
+  {
+    "currentColorHexString": "#004445",
+    "defaultColorHexString": "#004445",
+    "from": 100,
+    "to": 200
+  }
+]

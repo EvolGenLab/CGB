@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+
+
+        .tooltip-tree {
+            position: fixed;
+            top: 30%;
+            left: 30%;
+            display: block;
+            padding: 10px 20px;
+            background-color: rgba(0, 0, 0, .6);
+            color: #fff;
+            border-radius: 6px;
+            z-index: 99;
+            max-width: 240px;
+        }
+
+        .tooltip-tree .tooltip-title {
+            font-size: 18px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .tooltip-tree ul {
+            padding: 0;
+            margin-bottom: 5px;
+        }
+
+        .tooltip-tree ul li {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .tooltip-tree ul li b {
+            font-weight: normal;
+            white-space: nowrap;
+            margin-right: 4px;
+            opacity: 0.9;
+        }
+
+        .tooltip-tree ul li span {
+            font-weight: lighter;
+            white-space: normal;
+            word-break: break-all;
+        }
+
+        .tooltip-tree i {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+    </style>
+</head>
+<body>
+<div class="tooltip-tree">
+    <div class="tooltip-title">This is a name</div>
+    <ul>
+        <li><b>Nucleotide mutations:</b><span>C6990T,T22435C</span></li>
+        <li><b>Divergence:</b><span>8,921</span></li>
+        <li><b>Date:</b><span>2020-04-02</span></li>
+        <li><b>Country:</b><span>India</span></li>
+        <li><b>Author:</b><span>Kosaki et al</span></li>
+        <li><b>GISAID EPIISL:</b><span>427131</span></li>
+    </ul>
+    <i>Click on tip to display more info</i>
+</div>
+</body>
+</html>

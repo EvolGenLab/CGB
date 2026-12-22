@@ -1,0 +1,28 @@
+name	gene	aa_start	aa_end	nt_start	nt_end	Pfam_ID/CDD_ID	note	website
+Nsp1	ORF1ab	13	127	302	646	PF11501	"Non structural protein Nsp1"	http://pfam.xfam.org/family/PF11501
+DUF3655	ORF1ab	920	987	3023	3226	PF12379	"Protein of unknown function (DUF3655)"	http://pfam.xfam.org/family/PF12379	
+Macro	ORF1ab	1058	1158	3437	3739	PF01661	"Macro domain"	http://pfam.xfam.org/family/PF01661
+SUD-M	ORF1ab	1351	1493	4316	4744	PF11633	"Single-stranded poly(A) binding domain"	http://pfam.xfam.org/family/PF11633
+Nsp3_PL2pro	ORF1ab	1498	1561	4757	4948	PF12124	"Coronavirus polyprotein cleavage domain"	http://pfam.xfam.org/family/PF12124
+Viral_protease	ORF1ab	1564	1882	4955	5911	PF08715	"Papain like viral protease"	http://pfam.xfam.org/family/PF08715
+NAR	ORF1ab	1907	2019	5984	6322	PF16251	"Nucleic acid-binding domain (NAR)"	http://pfam.xfam.org/family/PF16251
+7tm_GPCRs	ORF1ab	2312	2381	7199	4708	cl28897	"seven-transmembrane G protein-coupled receptor superfamily"	https://www.ncbi.nlm.nih.gov/Structure/cdd/cddsrv.cgi?uid=391938
+Corona_NSP4_C	ORF1ab	3169	3261	9770	10048	PF16348	"Coronavirus nonstructural protein 4 C-terminus"	http://pfam.xfam.org/family/PF16348
+Peptidase_C30	ORF1ab	3292	3582	10139	11011	PF05409	"Coronavirus endopeptidase C30"	http://pfam.xfam.org/family/PF05409
+nsp7	ORF1ab	3860	3942	11843	12091	PF08716	"nsp7 replicase"	http://pfam.xfam.org/family/PF08716
+nsp8	ORF1ab	3943	4140	12092	12685	PF08717	"nsp8 replicase"	http://pfam.xfam.org/family/PF08717
+nsp9	ORF1ab	4141	4253	12686	13024	PF08710	"nsp9 replicase"	http://pfam.xfam.org/family/PF08710
+NSP10	ORF1ab	4265	4384	13058	13417	PF09401	"RNA synthesis protein NSP10"	http://pfam.xfam.org/family/PF09401
+Corona_RPol_N	ORF1ab	4406	4758	13480	14538	PF06478	"Coronavirus RPol N-terminus"	http://pfam.xfam.org/family/PF06478
+DEXXQc_Upf1-like	ORF1ab	5596	5767	17050	17565	cd17934	"DEXXQ-box helicase domain of Upf1-like helicase"	https://www.ncbi.nlm.nih.gov/Structure/cdd/cddsrv.cgi?uid=350692
+CoV_Methyltr_1	ORF1ab	5928	6520	18046	19824	PF06471	"Coronavirus guanine-N7 methyltransferase"	http://pfam.xfam.org/family/PF06471
+CoV_Methyltr_2	ORF1ab	6800	7095	20662	21549	PF06460	"Coronavirus 2'-O-methyltransferase "	http://pfam.xfam.org/family/PF06460
+Spike_rec_bind	S	330	583	22550	23311	PF09408	"Spike receptor binding domain"	http://pfam.xfam.org/family/PF09408
+Corona_S2	S	662	1270	23546	25372	PF01601	"Coronavirus S2 glycoprotein"	http://pfam.xfam.org/family/PF01601
+APA3_viroporin	ORF3a	1	274	25393	26214	PF11289	"Coronavirus accessory protein 3a"	http://pfam.xfam.org/family/PF11289
+Corona_M	M	4	221	26532	27185	PF01635	"Coronavirus M matrix/glycoprotein"	http://pfam.xfam.org/family/PF01635
+Sars6	ORF6	1	61	27202	27384	PF12133	"Open reading frame 6 from SARS coronavirus"	http://pfam.xfam.org/family/PF12133
+SARS_X4	ORF7a	16	98	27439	27687	PF08779	"SARS coronavirus X4 like"	http://pfam.xfam.org/family/PF08779
+Corona_NS8	ORF8	1	118	27894	28247	PF12093	"Coronavirus NS8 protein"	http://pfam.xfam.org/family/PF12093
+Corona_nucleoca	N	14	368	28313	29377	PF00937	"Coronavirus nucleocapsid protein"	http://pfam.xfam.org/family/PF00937
+	

@@ -1,0 +1,6 @@
+##Leaf render
+#format: name	self/all	color
+#name for internal node is: leafName1,leafName2
+#following are an example!
+##RENDER_SCHEME=5
+Germany/BavPat1/2020,Luxembourg/LNS3702558/2020	all	#00ff00

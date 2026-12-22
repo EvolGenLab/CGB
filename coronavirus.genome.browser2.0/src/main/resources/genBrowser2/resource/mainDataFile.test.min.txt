@@ -1,0 +1,520 @@
+#SARS-CoV-2 format eGPS v2.0
+Updated on 977:7
+Genome size 29903 | considered from 100 to 29800
+Mutation rate per site per year: genomeWide 1.3694E-03 orf1a 7.4453E-04 orf1b 2.1066E-04 S 5.5932E-03 ORF3a 9.3631E-04 E 2.8522E-03 M 3.0281E-03 ORF6 1.0109E-02 ORF7a 8.5786E-04 ORF7b 6.0635E-03 ORF8 1.3694E-03 N 1.3187E-03 ORF10 1.3694E-03 noncoding 2.0134E-03
+(7::2:::86:,1::1:::86:,(2::2:::86:,(3::3:::86:,(6::5:::86:,(4::6:::86:,5::7:::86:):5:0:0):3:0:0):2:0:0):1:0:0):0:0:0
+0	England
+1	Scotland
+2	Hovedstaden
+3	Florida
+4	California
+5	British Columbia
+6	Texas
+7	Midtjylland
+8	Alberta
+9	Wales
+10	Tokyo
+11	Syddanmark
+12	Utah
+13	Sjaelland
+14	Georgia
+15	Washington
+16	North Carolina
+17	Minnesota
+18	Colorado
+19	Maryland
+20	New York
+21	New Jersey
+22	Massachusetts
+23	Michigan
+24	Nevada
+25	Nordjylland
+26	New York/New York City
+27	Missouri
+28	Ohio
+29	Noord-Holland
+30	Yamanashi
+31	North Rhine-Westphalia
+32	Baden-Wurttemberg
+33	Pennsylvania
+34	Kansas
+35	Bavaria
+36	Catalunya
+37	Illinois
+38	Osaka
+39	Stockholm
+40	Virginia
+41	Viken
+42	Sao Paulo
+43	Saskatchewan
+44	Ontario
+45	Northern Ireland
+46	Connecticut
+47	Brussels
+48	Victoria
+49	Quebec
+50	Kanto
+51	Uusimaa
+52	Indiana
+53	Hong Kong
+54	Louisiana
+55	Skane
+56	Schleswig-Holstein
+57	Dublin
+58	Mexico City
+59	Mississippi
+60	South Carolina
+61	New Mexico
+62	Wisconsin/Dane County
+63	Vaud
+64	Geneva
+65	Reykjavik
+66	Hubei/Wuhan
+67	Utrecht
+68	Oslo
+69	Tennessee
+70	Gauteng
+71	Arizona
+72	Saxony
+73	Arkansas
+74	Liege
+75	Texas/Houston
+76	Hyogo
+77	Gelderland
+78	New Hampshire
+79	Madrid
+80	Washington/King County
+81	Noord-Brabant
+82	Liège
+83	Abruzzo
+84	Aichi/Nagoya
+85	Hawaii
+86	Thuringia
+87	Bern
+88	New York/New York
+89	Namur
+90	Zurich
+91	South Korea
+92	Wisconsin
+93	Idaho
+94	Campania
+95	Veneto
+96	Maharashtra
+97	Oregon
+98	Wyoming
+99	Lombardy
+100	Brussels Capital Region
+101	Kanagawa
+102	Maine
+103	Ile-de-France
+104	Nebraska
+105	Zuid-Holland
+106	Sichuan
+107	New York/Bronx
+108	Zhejiang/Hangzhou
+109	Halland
+110	District of Columbia
+111	South Holland
+112	Berlin
+113	Rhode Island
+114	Odisha
+115	Brandenburg
+116	Shanghai
+117	Texas/Greater Houston Area
+118	Slask
+119	Okinawa
+120	Gujarat/Ahmedabad
+121	Jakarta
+122	Lazio
+123	Antwerpen
+124	Hamburg
+125	Fukuoka
+126	Anhui/Lu'an
+127	Rhineland-Palatinate
+128	California/San Diego
+129	Hesse
+130	Japan
+131	California/Orange County
+132	Louisiana/Caddo Parish
+133	Kentucky
+134	Umbria
+135	Basel-Stadt
+136	New York/Manhattan
+137	Basel-Land
+138	Vienna
+139	Limburg
+140	Alabama
+141	Saitama
+142	Vasterbotten
+143	Oklahoma
+144	New York/Nassau County
+145	Delhi
+146	Hauts-de-France
+147	Ghent
+148	São Paulo/São Paulo
+149	Ontario/Toronto
+150	Auckland
+151	New Brunswick
+152	Counties Manukau
+153	National Capital Region
+154	Zuid Holland
+155	Queensland
+156	Saint-Petersburg
+157	Vilnius
+158	Wisconsin/Milwaukee County
+159	Baja California Sur
+160	KwaZulu-Natal
+161	Hainaut
+162	Iowa
+163	St Gall
+164	New York/Queens
+165	Lima
+166	Pomorze
+167	Basel-Landschaft
+168	Chiba
+169	Washington/Yakima County
+170	Lu'an
+171	Lombardia
+172	England/South Yorkshire
+173	Yamaguchi
+174	Antwerp
+175	Bratislava
+176	Vermont
+177	Bangkok
+178	Lower Saxony
+179	MP
+180	New York/Brooklyn
+181	Tochigi
+182	Wisconsin/La Crosse County
+183	Saxony-Anhalt
+184	Zuid-holland
+185	New South Wales/Sydney
+186	California/Santa Clara County
+187	Kagoshima
+188	South Australia
+189	West Virginia
+190	Zürich
+191	Kyoto
+192	South
+193	Singapore
+194	Newfoundland and Labrador
+195	Gavleborg
+196	Auvergne-Rhone-Alpes
+197	Vestland
+198	Luxembourg
+199	Hokkaido
+200	Taiwan/Taipei
+201	Aargau
+202	Waitemata
+203	Laois
+204	Ibaraki
+205	Flevoland
+206	Puerto Rico
+207	Agder
+208	California/Los Angeles
+209	Ile de France/Paris
+210	Gunma
+211	Jalisco
+212	Montana
+213	New York/Westchester County
+214	Varmland
+215	Bremen
+216	Netherlands
+217	Mie
+218	Quintana Roo
+219	Austria
+220	Kinshasa
+221	Flemish Brabant
+222	Saarland
+223	Overijssel
+224	Portugal
+225	Nonthaburi
+226	Nagano
+227	Alaska
+228	Castilla y Leon
+229	St. Gallen
+230	Abu Dhabi
+231	Illinois/Winnebago County IL
+232	Vastra Gotaland
+233	Delaware
+234	Walloon Brabant
+235	Solothurn
+236	Hauts de France/Compiègne
+237	Vastmanland
+238	Ile-de-France/Paris
+239	Valais
+240	Groningen
+241	Aichi
+242	Nova Scotia
+243	Orebro
+244	Grand Est
+245	Sarawak
+246	Singapore/Singapore
+247	Washington/Snohomish County
+248	Tbilisi
+249	Amazonas/Manaus
+250	Pomorskie
+251	Borgerhout
+252	Guayas
+253	Sinaloa
+254	Navarra
+255	Ile de France/SAINT-DENIS
+256	Diamond Princess
+257	Vestfold og Telemark
+258	Hong Kong/Hong Kong
+259	New Delhi
+260	ARA/Saint-Julien-en-Genevois
+261	Manitoba
+262	Guangdong/Shenzhen
+263	Bihar
+264	Lazio/Rome
+265	Sofia
+266	California/San Francisco County
+267	Limpopo
+268	Zeeland
+269	Northern Estonia
+270	State of Mexico
+271	Kauno apskritis
+272	California/Los Angeles County
+273	Ehime
+274	Schaffhausen
+275	Zachodniopomorskie
+276	Jerusalem
+277	Gujarat
+278	Bretagne/Rennes
+279	Phuket
+280	Cavan
+281	Gujarat/Surat
+282	Guam
+283	Sardinia
+284	Aruba/Aruba
+285	Miyagi
+286	Provence-Alpes-Côte d'Azur/Marseille
+287	Bucharest
+288	Ukraine
+289	Gibraltar
+290	Sint Maarten
+291	Yamagata
+292	Amazonas
+293	Para
+294	Kalmar
+295	Berchem
+296	New South Wales
+297	Asturias
+298	Okand 
+299	California/San Diego County
+300	Wielkopolskie
+301	Cork
+302	Moscow
+303	Madhya Pradesh
+304	Northern Cape
+305	South Dakota
+306	Donegal
+307	Balear Islands/Palma de Mallorca
+308	Madinah
+309	Guangdong/Guangzhou
+310	Western Cape
+311	Tel Aviv
+312	Apulia
+313	Queensland/Gold Coast
+314	Lombardy/Milan
+315	Basilicata
+316	More og Romsdal
+317	Western Australia
+318	Schwyz
+319	Shandong
+320	Okayama
+321	Beijing
+322	Dhaka
+323	Hiroshima
+324	Neuchatel
+325	Veracruz
+326	Kumamoto
+327	Kosice
+328	Luzern
+329	Baden-W√ºrttemberg
+330	Aguascalientes
+331	Telangana
+332	Finland
+333	Comunitat Valenciana/Valencia
+334	Friesland
+335	Nagasaki
+336	GU
+337	Tel Aviv District
+338	Auvergne-Rhône-Alpes/Lyon
+339	Central Visayas
+340	Malopolskie
+341	Abuja
+342	California/Lake County
+343	Geel
+344	North Holland
+345	Rio de Janeiro
+346	Oregon/Multnomah County
+347	Mpumalanga
+348	North Dakota
+349	Tamil Nadu/Chennai
+350	Hawaii/Honolulu County HI
+351	Suriname
+352	Sarajevo
+353	Doha
+354	KwaZulu-Natal/Zululand
+355	Hanoi
+356	Prague
+357	Sicilia
+358	Distrito Federal/Brasilia
+359	Graub√ºnden
+360	Jiangxi/Shangrao
+361	Wisconsin/Monroe County
+362	Fukushima
+363	Slovenia
+364	Upper Austria/Wels-Land
+365	Waterford
+366	New York/New York County
+367	Jamtland Harjedalen
+368	Muscat
+369	Nuevo Leon
+370	Schoten
+371	Basque Country
+372	California/Humboldt County
+373	West Java
+374	Grand-Est
+375	Wisconsin/Trempealeau County
+376	Kagawa
+377	Uppsala
+378	Nara
+379	Jiangxi/Nanchang
+380	Yazd
+381	Meath
+382	New York/Kings County
+383	Rio de Janeiro/Rio de Janeiro
+384	Mayotte/Mamoudzou
+385	Gorenjska
+386	Houston
+387	Emilia-Romagna
+388	Malaysia
+389	Chhattisgarh
+390	Wisconsin/Sauk County
+391	Niigata
+392	Sint-Truiden
+393	Thurgau
+394	Ankara
+395	Limerick
+396	Wisconsin/Columbia County WI
+397	Central District
+398	Selangor
+399	Eastern Cape
+400	Ile de France/Pontoise
+401	Maharastra
+402	Ohrid
+403	Karnataka
+404	Kalimantan Tengah
+405	Ticino
+406	Guangdong/Huizhou
+407	Nordland
+408	Catalonia
+409	Duffel
+410	Sao Paulo/Araraquara
+411	Australian Capital Territory
+412	Copenhagen
+413	Uri
+414	Guangdong
+415	Aruba
+416	Pathumthani
+417	North West
+418	Trnava
+419	Halle
+420	West Bengal
+421	Berlaar
+422	Rondonia/Porto Velho
+423	Islas Baleares
+424	Grand Est/Strasbourg
+425	Yangon
+426	Oyo State
+427	Fribourg
+428	Ceuta
+429	Innlandet
+430	KwaZulu-Natal/uMkhanyakude
+431	Provence-Alpes-Cote-d'Azur/Marseille
+432	Makkah
+433	Jiangxi/Fuzhou
+434	EC/Sarah Baartman
+435	KwaZulu-Natal/uMgungundlovu
+436	Central District/Kfar Saba
+437	Ostergotland
+438	Monaco
+439	Campeche
+440	Wisconsin/Lafayette County
+441	Kochi
+442	Centre-Val de Loire/Tours
+443	Zug
+444	Chiapas
+445	Liguria
+446	Kuala Lumpur
+447	California/Solano County
+448	Wisconsin/Iowa County WI
+449	Kapellen
+450	Nitra
+451	Kilkenny
+452	Jonkoping
+453	Ile de France/THIAIS
+454	Wilrijk
+455	Osrednjeslovenska
+456	Illinois/Chicago
+457	Mazowieckie/Warsaw
+458	South Coast District
+459	Kronoberg
+460	Wicklow
+461	Iasi
+462	Li√®ge
+463	Denmark
+464	Ekeren
+465	Baden-Wuerttemberg
+466	Shizuoka
+467	Iowa/Fayette County
+468	Jharkhand
+469	Mecklenburg-Western Pomerania
+470	Drenthe
+471	Bretagne
+472	Tottori
+473	Mechelen
+474	Trentino-Alto Adige
+475	Koningshooikt
+476	Graubünden
+477	Uttarakhand/Dehradun
+478	Beijing/Beijing
+479	Wisconsin/Rock County
+480	Marseille
+481	Wakayama
+482	California/San Luis Obispo County
+483	Dalarna
+484	North Rhine Westphalia/Duesseldorf
+485	Kildare
+486	Banten
+487	Dakar
+488	Vilniaus apskr
+489	Wisconsin/Waukesha County
+490	Carlow
+491	Fukui
+492	Bahia
+493	Warminsko-Mazurskie/Olsztynski
+494	Oregon/Yamhill County
+495	KwaZulu-Natal/Umbilo
+496	Queretaro
+497	Central Java
+498	Roeselare
+499	Gujarat/Vadodara
+500	Mayo
+501	Prishtine
+502	Special Region of Yogyakarta
+503	KwaZulu-Natal/Amajuba
+504	Wisconsin/Vernon County
+505	Anwerpen
+506	Wisconsin/Dodge County
+507	Dhaka/Narayanganj
+508	Louisiana/New Orleans
+509	Guangdong/Zhuhai
+510	Judea and Samaria
+511	Trondelag
+512	Bourgogne-Franche-Comte
+513	Basque Country/San Sebastian
+514	Guerrero

@@ -1,0 +1,20 @@
+# Maven
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+bin/
+
+# .m2repo/ 随仓库交付（.mvn/maven.config 指向它），用于离线构建
+
+# 运行产物
+*.log
+mainDataFile_new*.txt
+accessionNumbers_new*.txt
+*_before_runOptimalProcedure*
+putative_error_sequences.txt

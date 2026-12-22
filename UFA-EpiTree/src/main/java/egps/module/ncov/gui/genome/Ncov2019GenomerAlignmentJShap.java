@@ -1,0 +1,77 @@
+package egps.module.ncov.gui.genome;
+
+import java.awt.geom.Rectangle2D;
+import java.util.HashMap;
+import java.util.List;
+
+import egps.module.ncov.model.genome.Ncov2019GenomePaintAlignment;
+import egps.module.ncov.model.genome.Ncov2019GenomePaintAlignmentItem;
+import egps.module.ncov.model.genome.Ncov2019GenomePaintAlignmentNucleotide;
+
+public class Ncov2019GenomerAlignmentJShap extends Ncov2019GenomeJShap {
+
+    private static final String HUMANCOV2019 = "Human-CoV-2019";
+    private static final String BATCOVRATG13 = "Bat-CoV-RaTG13";
+    private static final String PANGOLINCOV = "Pangolin-CoV";
+    private static final String HUMANSARSCOV = "Human-SARS-CoV";
+    private static final String BATSARSCOV1 = "Bat-SARS-CoV1";
+    private static final String BATSARSCOV2 = "Bat-SARS-CoV2";
+    private Ncov2019GenomerAlignment ncov2019GenomerAlignment;
+    private static HashMap<String, String> names = new HashMap<>();
+
+    private Rectangle2D.Double seqLocation = new Rectangle2D.Double();
+
+    static {
+        names.put(HUMANCOV2019, "NC_045512.2, Human SARS CoV 2 isolate Wuhan-Hu-1");
+        names.put(BATCOVRATG13, "MN996532.1, Bat coronavirus RaTG13");
+        names.put(PANGOLINCOV, "MT040334.1, Pangolin SARS-like coronavirus isolate GX-P1E");
+        names.put(HUMANSARSCOV, "AY278488.2, Human SARS coronavirus BJ01");
+        names.put(BATSARSCOV1, "KY417146.1, Bat SARS-like coronavirus isolate Rs4231");
+        names.put(BATSARSCOV2, "MK211376.1, Bat SARS-like coronavirus isolate YN2018B");
+    }
+
+    public Ncov2019GenomerAlignmentJShap(Ncov2019GenomerAlignment ncov2019GenomerAlignment) {
+        this.ncov2019GenomerAlignment = ncov2019GenomerAlignment;
+
+    }
+
+    @Override
+    public boolean contains(double x, double y) {
+        Ncov2019GenomePaintAlignment paintAlignment = ncov2019GenomerAlignment.getPaintingLocations();
+        if (paintAlignment == null) {
+            return false;
+        }
+        List<Ncov2019GenomePaintAlignmentItem> paintAlignmentItems = paintAlignment.getPaintAlignmentItems();
+        if (paintAlignmentItems == null) {
+            return false;
+        }
+
+        for (Ncov2019GenomePaintAlignmentItem paintAlignmentItem : paintAlignmentItems) {
+            Rectangle2D.Double alignmentNameLocation = paintAlignmentItem.getAlignmentNameLocation();
+            //判断焦点是否在名称上
+            if (alignmentNameLocation.contains(x, y)) {
+                toolTip = names.get(paintAlignmentItem.getAlignmentName());
+                return true;
+            }
+            List<Ncov2019GenomePaintAlignmentNucleotide> sequence = paintAlignmentItem.getSequence();
+            for (Ncov2019GenomePaintAlignmentNucleotide nucleotide : sequence) {
+                //    Rectangle2D.Double seqLocation = nucleotide.getSeqLocation();
+                seqLocation.setRect(nucleotide.getX(), nucleotide.getY(), nucleotide.getW(), nucleotide.getH());
+                //判断焦点是否在碱基上
+                if (seqLocation.contains(x, y)) {
+                    String proteinNam = nucleotide.getProteinName();
+                    int proLocation = nucleotide.getProLocation();
+                    if (nucleotide.isContainGapBase()) {
+                        String tooltipSuffix = " The region " + paintAlignmentItem.getAlignmentName() + " specific: <br/>" + nucleotide.getGapBase();
+                        toolTip = proteinNam == null ? "Position: " + proLocation + "<br/>" + tooltipSuffix : "Position in " + proteinNam + ": " + proLocation + "<br/>" + tooltipSuffix;
+                    } else {
+                        toolTip = proteinNam == null ? "Position: " + proLocation : "Position in " + proteinNam + ": " + proLocation;
+                    }
+
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}

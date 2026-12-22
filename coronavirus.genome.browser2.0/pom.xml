@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>cgb</groupId>
+  <artifactId>cgb2</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>coronavirus.genome.browser2.0</name>
+  <description>Coronavirus Genome Browser 2.0. Entry point: genBrowser2.gui.main.GenBrowser2MainFrame.
+    Depends on the packaged ufa-epitree JAR (cgb:ufa-epitree:1.0.0) for the shared ncov/unified classes and on the eGPS platform JAR.</description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+  </properties>
+
+  <repositories>
+    <!-- 随工程附带的二进制依赖（eGPS、cgb1、SwarmOps 等本地 JAR） -->
+    <repository>
+      <id>cgb-bundled</id>
+      <url>file:${project.basedir}/vendor/maven</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+    <!-- 国内镜像（https；便于在无法访问 Maven Central 的环境构建） -->
+    <repository>
+      <id>nexus-aliyun</id>
+      <name>Nexus aliyun</name>
+      <url>https://maven.aliyun.com/repository/public</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
+  <dependencies>
+
+    <!-- 2.0 运行时用到 1.0 的 ncov/unified 代码 → 引用 UFA-EpiTree 打包好的 JAR（其包含全部 egps.* 代码，随工程交付） -->
+    <dependency>
+      <groupId>cgb</groupId>
+      <artifactId>ufa-epitree</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+
+    <!-- eGPS 平台（二进制 JAR 随工程交付；egps.common / egps.shell 等平台类） -->
+    <dependency>
+      <groupId>eGPS_gamma_v1.0</groupId>
+      <artifactId>egps</artifactId>
+      <version>v1</version>
+    </dependency>
+
+    <!-- 本工程源码直接使用的第三方库（版本与原工程 lib/pom 一致） -->
+    <dependency>
+      <groupId>com.alibaba</groupId>
+      <artifactId>fastjson</artifactId>
+      <version>1.2.70</version>
+    </dependency>
+    <dependency>
+      <groupId>commons-io</groupId>
+      <artifactId>commons-io</artifactId>
+      <version>2.11.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>3.9</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-compress</artifactId>
+      <version>1.21</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.httpcomponents</groupId>
+      <artifactId>httpclient</artifactId>
+      <version>4.5</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.httpcomponents</groupId>
+      <artifactId>httpcore</artifactId>
+      <version>4.4.15</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.httpcomponents</groupId>
+      <artifactId>httpmime</artifactId>
+      <version>4.5.14</version>
+    </dependency>
+    <dependency>
+      <groupId>org.tukaani</groupId>
+      <artifactId>xz</artifactId>
+      <version>1.5</version>
+    </dependency>
+
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.3.1</version>
+      </plugin>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <!-- 以独立进程调用 javac：确保 -XDignore.symbol.file（使用完整 rt.jar）等参数完全生效 -->
+          <fork>true</fork>
+          <compilerArgs>
+            <!-- 使用完整 rt.jar（含 com.sun.xml.internal.* 等 JDK 8 内部包） -->
+            <arg>-XDignore.symbol.file</arg>
+            <!-- 关闭注解处理：避免本地仓库中无关的注解处理器导致编译行为不确定 -->
+            <arg>-proc:none</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>genBrowser2.gui.main.GenBrowser2MainFrame</mainClass>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

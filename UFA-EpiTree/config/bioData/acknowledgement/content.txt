@@ -1,0 +1,4 @@
+ 
+ 
+An attribution table is available by clicking on "Download Data" at the bottom of the page and 
+then clicking on "Strain Metadata" in the resulting dialog box.

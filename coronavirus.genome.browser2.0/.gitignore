@@ -1,0 +1,19 @@
+# Maven
+target/
+*.class
+# .m2repo/ 随仓库交付（.mvn/maven.config 指向它），用于离线构建
+
+# IDE
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.eclipse-build/
+bin/
+out/
+
+# 运行时工作目录生成的文件
+config/egps.config.properties.bak
+*.log
+logs/

@@ -1,0 +1,20 @@
+﻿Institution	Gene	Index	F_Start	F_End	R_Start	R_End
+China CDC	ORF1ab	1	13342	13362	13442	13460	
+China CDC	N	1	28881	28902	28958	28979	
+University of Hong Kong, China	ORF1b-nsp14	1	18778	18797	18889	18909	
+University of Hong Kong, China	N	1	29145	29166	29236	29254
+Charité, Berlin, Germany	RdRp	1	15431	15452	15505	15530	
+Charité, Berlin, Germany	E	1	26269	26294	26360	26381
+Charité, Berlin, Germany	N	1	28706	28724	28814	28833
+Institut Pasteur, France	RdRp	1	12690	12707	12780	12797
+Institut Pasteur, France	RdRp	2	14080	14098	14167	14186	
+National Institute of Infectious Diseases, Japan	ORF1a	1	484	504	874	896	
+National Institute of Infectious Diseases, Japan	ORF1a	2	492	510	816	837	
+National Institute of Infectious Diseases, Japan	S	1	24354	24377	24876	24900
+National Institute of Infectious Diseases, Japan	S	2	24364	24384	24834	24856
+National Institute of Infectious Diseases, Japan	N	1	29125	29144	29263	29282	
+National Institute of Health, Thailand	N	1	28320	28339	28358	28376	
+University of Washington, USA	RdRp	1	15216	15238	15298	15320
+USA CDC	N	1	28287	28306	28335	28358
+USA CDC	N	2	29164	29183	29213	29230
+USA CDC	N	3	28681	28702	28732	28752
