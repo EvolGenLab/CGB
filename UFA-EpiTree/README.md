@@ -112,10 +112,10 @@ $deps = (Get-Content "$env:CgbRoot\UFA-EpiTree\target\classpath.txt" -Raw -Error
 $classpath = "$env:CgbRoot\UFA-EpiTree\target\ufa-epitree-1.0.0.jar;$deps"
 
 # 步骤 1：从零建树。
-java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI -fastaDir denovoFastaDir -numOfThread 2 -outNwkFile cgbDenovo1.nwk -outTotalInforFile dataInfoDenovo.txt -refGenomeFile 045512.fasta -targetRegion 100_29800 -totalInforFile dataInfo1.txt -ancestorFile ancestorSequence.tsv -fastaFileContainsOutgroup outGroup.fas
+java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI -fastaDir denovoFastaDir -numOfThread 2 -outNwkFile cgbDenovo1.nwk -outTotalInforFile dataInfoDenovo.txt -refGenomeFile NC_045512.fasta -targetRegion 100_29800 -totalInforFile dataInfo1.txt -ancestorFile ancestorSequence.tsv -fastaFileContainsOutgroup outGroup.fas
 
 # 步骤 2：生成接口文件。
-java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.MainAnalysisCLI -fastaDir denovoFastaDir -refGenomeFile 045512.fasta -totalInforFile dataInfo1.txt -inputRerootedTreeFile cgbDenovo1.nwk.rerooted.nwk
+java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.MainAnalysisCLI -fastaDir denovoFastaDir -refGenomeFile NC_045512.fasta -totalInforFile dataInfo1.txt -inputRerootedTreeFile cgbDenovo1.nwk.rerooted.nwk
 
 # 步骤 3：节点分离与时间推断。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNodesQuicklyCLI -existedMainDataFile mainDataFile.txt -existedAccesionNumberFile accessionNumbers.txt -inforFile dataInfoDenovo.txt -infer -cgbidFile empty.txt
@@ -251,10 +251,10 @@ deps=$(cat "$CgbRoot/UFA-EpiTree/target/classpath.txt")
 classpath="$CgbRoot/UFA-EpiTree/target/ufa-epitree-1.0.0.jar:$deps"
 
 # 步骤 1：从零建树。
-java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI -fastaDir denovoFastaDir -numOfThread 2 -outNwkFile cgbDenovo1.nwk -outTotalInforFile dataInfoDenovo.txt -refGenomeFile 045512.fasta -targetRegion 100_29800 -totalInforFile dataInfo1.txt -ancestorFile ancestorSequence.tsv -fastaFileContainsOutgroup outGroup.fas
+java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI -fastaDir denovoFastaDir -numOfThread 2 -outNwkFile cgbDenovo1.nwk -outTotalInforFile dataInfoDenovo.txt -refGenomeFile NC_045512.fasta -targetRegion 100_29800 -totalInforFile dataInfo1.txt -ancestorFile ancestorSequence.tsv -fastaFileContainsOutgroup outGroup.fas
 
 # 步骤 2：生成接口文件。
-java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.MainAnalysisCLI -fastaDir denovoFastaDir -refGenomeFile 045512.fasta -totalInforFile dataInfo1.txt -inputRerootedTreeFile cgbDenovo1.nwk.rerooted.nwk
+java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.MainAnalysisCLI -fastaDir denovoFastaDir -refGenomeFile NC_045512.fasta -totalInforFile dataInfo1.txt -inputRerootedTreeFile cgbDenovo1.nwk.rerooted.nwk
 
 # 步骤 3：节点分离与时间推断。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNodesQuicklyCLI -existedMainDataFile mainDataFile.txt -existedAccesionNumberFile accessionNumbers.txt -inforFile dataInfoDenovo.txt -infer -cgbidFile empty.txt
