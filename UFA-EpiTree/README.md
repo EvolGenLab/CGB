@@ -101,7 +101,7 @@ java -Xmx16g -cp "target\ufa-epitree-1.0.0.jar;$deps" egps.plugin.unified.SarsCo
 
 ### 5. 构建 UFA-EpiTree
 
-`testFiles/denovoFastaDir/` 只包含步骤 1、2 使用的 `denovod1.fas`；`append1.fas` 放在 `testFiles/appendFastaDir/` 中，供步骤 4 使用。两个 fasta 都含参考序列 `NC_045512`，不要混放在 `-fastaDir` 中。命令输出直接写入 `testFiles/`，不创建 `CGBDenovo/`、`dataInfoDenovo/`、`logs/` 等目录。
+**`testFiles/denovoFastaDir/` 只能放 `denovod1.fas`，不要放 `append1.fas`。** `denovoFastaDir` 供步骤 1、2 的 `-fastaDir` 使用；`append1.fas` 放在 `testFiles/appendFastaDir/`，只在步骤 4 使用。`-fastaDir` 会读取目录下所有 fasta，而两个文件都含 `NC_045512`，混放会把待追加序列读进初始树。命令输出直接写入 `testFiles/`，不创建 `CGBDenovo/`、`dataInfoDenovo/`、`logs/` 等目录。
 
 先完成上面的构建并生成 `UFA-EpiTree/target/classpath.txt`，且当前 `java -version` 为 1.8；`-Xmx8g` 可按机器内存调整。
 
@@ -240,7 +240,7 @@ java -Xmx16g -cp "target/ufa-epitree-1.0.0.jar:$deps" egps.plugin.unified.SarsCo
 
 ### 6. 构建 UFA-EpiTree
 
-`testFiles/denovoFastaDir/` 只包含步骤 1、2 使用的 `denovod1.fas`；`append1.fas` 放在 `testFiles/appendFastaDir/` 中，供步骤 4 使用。两个 fasta 都含参考序列 `NC_045512`，不要混放在 `-fastaDir` 中。命令输出直接写入 `testFiles/`，不创建其他目录。
+**`testFiles/denovoFastaDir/` 只能放 `denovod1.fas`，不要放 `append1.fas`。** `denovoFastaDir` 供步骤 1、2 的 `-fastaDir` 使用；`append1.fas` 放在 `testFiles/appendFastaDir/`，只在步骤 4 使用。`-fastaDir` 会读取目录下所有 fasta，而两个文件都含 `NC_045512`，混放会把待追加序列读进初始树。命令输出直接写入 `testFiles/`，不创建其他目录。
 
 先完成上面的构建并生成 `UFA-EpiTree/target/classpath.txt`，且当前 `java -version` 为 1.8；`-Xmx8g` 可按机器内存调整。
 
