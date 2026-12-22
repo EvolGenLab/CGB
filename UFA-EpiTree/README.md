@@ -1,101 +1,96 @@
-# UFA-EpiTree
+# UFA-EpiTree 1.0 快速运行指南
 
-本工程从 `coronavirus.genome.browser` 工程提取，是用于构建/扩展进化树的工具集，现包含 **5 个入口**：
+## 设置仓库根目录
 
-| 入口 | 类 | 类型 |
-| --- | --- | --- |
-| 从零建树 | `egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI` | 命令行 |
-| 已有树追加 | `egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree` | 命令行 |
-| 生成接口文件 | `egps.module.ncov.analysis.pipline.MainAnalysisCLI` | 命令行 |
-| 节点分离/时间推断 | `egps.module.ncov.analysis.polish.DetachLeavesAndNodesQuicklyCLI` | 命令行 |
-| **1.0 可视化** | `egps.plugin.unified.SarsCov2MainFrame` | 桌面 GUI |
+Windows 11 x64 · PowerShell。两个项目共用同一个根目录。首次使用时只改下面这一行，填入仓库的完整路径。执行后当前窗口立即生效。
 
-> 1.0 可视化原属于 `CGB\coronavirus.genome.browser1.0` 工程；其全部源码、资源与运行配置已并入本工程，
-> 原工程已删除。
-
-Maven 坐标：`cgb:ufa-epitree:1.0.0`。
-
-## 工程结构
-
-| 路径 | 内容 |
-| --- | --- |
-| `src/main/java` | 428 个源文件（原 CLI 入口的可达闭包 423 个 + 补入的 4 个数据工具类：`ValidateLeafFinalState_Indexing`、`OneLeafWithAllStatesJsonBean`、`Function_ReorganizeFasta4Appending`、`Function_GetSequences2Appending` + `MainAnalysisCLI`） |
-| `src/main/resources` | 110 个文件：`egps/readonlydata`（参考基因组、国家/省份 JSON、祖先状态等）、`egps/resources/images` 图标、`eGPS.plugin.properties`（1.0 插件描述符）、`log4j2-test.properties`、`substitute.mutations.txt` |
-| `config/` | 176 个文件：`bioData/`（17，参考序列/结构域/引物/祖先序列/致谢/外群图片等）、`jsonData/`（12，年龄/日期/国家/性别配色/界面布局等）、`softwares/`（145，**MAFFT** Windows+Linux 可执行程序）、`egps.config.properties`、`temp_fasta_file_for_mafft.fasta` |
-| `vendor/maven` | 随工程交付的二进制依赖：eGPS 平台 JAR（`eGPS_gamma_v1.0:egps:v1`，`egps-v1.jar`）、SwarmOps JAR |
-| `pom.xml` | 第三方库全部由 Maven 声明；MANIFEST 入口为从零建树 CLI |
-
-## 构建
-
-要求 JDK 8 与 Maven 3.9，在工程根目录执行：
-
-```sh
-mvn compile
-mvn package
+```powershell
+$env:CgbRoot = 'C:\Test\CGB'
 ```
 
-`mvn package` 生成 `target/ufa-epitree-1.0.0.jar`。`.mvn/maven.config` 将本地仓库指向工程内 `.m2repo/`（离线可构建）。
-编译参数含 `-XDignore.symbol.file` 与 `-proc:none`（编译必需）。
+**永久保存路径（可选）**　在同一窗口执行下面这行，将路径保存为当前用户的环境变量。两个项目只需保存一次，临时使用可跳过。
 
-## 运行
-
-以工程根目录为**工作目录**（`config/` 按相对路径读取），先导出依赖类路径：
-
-```sh
-mvn dependency:build-classpath -Dmdep.outputFile=target\classpath.txt
+```powershell
+[Environment]::SetEnvironmentVariable('CgbRoot', $env:CgbRoot, 'User')
 ```
 
-由于 JAR 为"薄 JAR"（依赖未打包），所有入口都用 `java -cp "...jar;依赖" 类名` 方式启动。
+保存后，新开的 PowerShell 会自动读取路径。输入 `$env:CgbRoot` 即可查看。若显示为空，完全退出终端后重新打开。仓库迁移后，修改第一行并重新执行上面两行。
 
-### 1. 1.0 可视化（SarsCov2MainFrame）
+## 1. 获取代码
 
-```sh
-java -Xmx16g -cp "target\ufa-epitree-1.0.0.jar;$(cat target\classpath.txt)" ^
-  egps.plugin.unified.SarsCov2MainFrame
+两个项目共用一份仓库。首次下载和后续更新二选一。
+
+```powershell
+# 首次下载到指定目录。
+git clone https://github.com/EvolGenLab/CGB.git "$env:CgbRoot"
 ```
 
-- 启动后弹出数据选择对话框，选择本地数据包（如 `data.2026-11-04.tar.xz` 或解压后的数据文件）；
-- 数据体量大（数百万叶），建议 `-Xmx12g` 以上；
-- 若要跳过对话框直接加载，可配置 `config/jsonData/importData.json` 的 `filePaths` 并把 `showDataChosenDialog` 设为 `false`；
-- `config/softwares/mafft-*` 供"多序列比对"功能使用，不比对可不使用。
-
-### 2. 从零建树（BuildTreeFromScratchCLI）
-
-```sh
-java -cp "target\ufa-epitree-1.0.0.jar;$(cat target\classpath.txt)" ^
-  egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI ^
-  -fastaDir <比对好的 fasta 目录> -totalInforFile <样本信息文件> -refGenomeFile <参考序列 fasta> ^
-  -targetRegion 1_29903 -outNwkFile <输出 .nwk> -outTotalInforFile <输出信息文件> -numOfThread 1
+```powershell
+# 已有仓库时，更新当前分支。
+git -C "$env:CgbRoot" pull --ff-only
 ```
 
-### 3. 已有树追加（BuildTreeFromExistedTree）
+## 2. 准备 JDK 8 和 Maven（按需下载）
 
-```sh
-java -cp "target\ufa-epitree-1.0.0.jar;$(cat target\classpath.txt)" ^
-  egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree ^
-  -inputData "fasta:<新序列 fasta>" -existedMainDataFile <已有 mainData 文件> ^
-  -existedAccesionNumberFile <已有 accessionNumbers 文件> -newInforFile <新样本信息文件> [-noti]
+已有 JDK 8 和 Maven 3.9+ 时直接跳到第 3 节。只缺一项就只执行对应代码块。
+
+```powershell
+# 进入仓库根目录。
+Set-Location -LiteralPath $env:CgbRoot -ErrorAction Stop
+# 从 Amazon 下载 JDK 8。构建需要 javac，只有 JRE 时也要下载。
+curl.exe -fL https://corretto.aws/downloads/latest/amazon-corretto-8-x64-windows-jdk.zip -o jdk8.zip
+# 创建目录并将 JDK 解压到 jdk8。
+New-Item -ItemType Directory -Path jdk8
+tar.exe -xf jdk8.zip -C jdk8 --strip-components 1
 ```
 
-- `-inputData` 支持 `fasta:<文件或目录>` 或 `acc:<accession 列表>;<状态文件>`；
-- 新序列 fasta 必须包含参考序列（名字以 `NC_045512` 开头）；与参考差异超过 130 个突变的序列会被质控过滤；
-- `-noti` 跳过内部节点时间推断（快速模式）。
+```powershell
+# 进入仓库根目录。
+Set-Location -LiteralPath $env:CgbRoot -ErrorAction Stop
+# 从 Apache 下载 Maven 3.10.3。
+curl.exe -fL https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.zip -o maven3.zip
+# 创建目录并将 Maven 解压到 maven3。
+New-Item -ItemType Directory -Path maven3
+tar.exe -xf maven3.zip -C maven3 --strip-components 1
+```
 
-## 验收记录（1.0 可视化并入后实测）
+## 3. 构建 UFA-EpiTree 1.0
 
-JDK 1.8.0_321 + Maven 3.9.16：
+首次运行或更新代码后执行。若版本不符或命令找不到，回到第 2 节补齐对应工具。看到 `BUILD SUCCESS` 再启动。
 
-| 检查项 | 结果 |
-| --- | --- |
-| 构建 | `mvn clean package` 成功（428 个源文件 → `ufa-epitree-1.0.0.jar`） |
-| **1.0 GUI** | 用 `data.2026-11-04.tar.xz` 启动 `SarsCov2MainFrame`：62 秒加载完成，**6,538,118 叶**，主窗口可见（2578×1398），控制器与进化树面板就绪 → **VERIFY-ALL-PASS** |
-| 从零建树 CLI | 测试 fasta → `out.nwk`（210 字节）与 `out_infor.txt` |
-| 已有树追加 CLI | `-noti` 追加 2 条样本成功（`Total append size is : 2`），输出 `mainDataFile_newNotInfer.txt` / `accessionNumbers_newNotInfer.txt` |
-| 依赖方（cgb2） | 2.0 Viewer 用新 UFA JAR 重建成功（84 文件，BUILD SUCCESS） |
+```powershell
+# 检查子项目目录，返回 True 后继续。
+Test-Path -LiteralPath "$env:CgbRoot\UFA-EpiTree\pom.xml" -PathType Leaf
+# 进入子项目，记住原目录。
+Push-Location -LiteralPath "$env:CgbRoot\UFA-EpiTree" -ErrorAction Stop
+# 有项目 JDK 时让 Maven 使用它，否则沿用本机配置。
+if (Test-Path -LiteralPath "$env:CgbRoot\jdk8\bin\javac.exe") { $env:JAVA_HOME = "$env:CgbRoot\jdk8" }
+# 有项目 Maven 时使用它，否则调用本机的 mvn。
+$mvn = "$env:CgbRoot\maven3\bin\mvn.cmd"
+if (-not (Test-Path -LiteralPath $mvn)) { $mvn = 'mvn' }
+# 确认 Maven 显示的 Java version 为 1.8。
+& $mvn -version
+# 打包项目并生成依赖清单。
+& $mvn clean package dependency:build-classpath "-Dmdep.outputFile=target/classpath.txt"
+# 返回构建前所在的目录。
+Pop-Location
+```
 
-## 说明
+## 4. 启动 UFA-EpiTree 1.0
 
-- 默认参考序列 accession：`NC_045512`；外群序列以 `Outgroup_` 前缀命名；
-- 数据格式头为 `#SARS-CoV-2 format eGPS v3.0`；
-- eGPS 以二进制 JAR 形式交付（`eGPS_gamma_v1.0:egps:v1`，文件名为 `egps-v1.jar`），不含源码；
-- 原 `coronavirus.genome.browser1.0` 工程已删除（其代码、资源、运行配置均已并入本工程）。
+已永久保存路径且构建成功后，下次直接执行本节即可。若只临时设置了路径，新开窗口后先执行手册开头的赋值命令。
+
+```powershell
+# 进入项目目录，确保程序能找到配置文件。
+Set-Location -LiteralPath "$env:CgbRoot\UFA-EpiTree" -ErrorAction Stop
+# 读取本项目的依赖路径。
+$deps = (Get-Content .\target\classpath.txt -Raw -ErrorAction Stop).Trim()
+# 有项目 JDK 时优先使用，否则沿用本机的 JAVA_HOME。
+if (Test-Path -LiteralPath "$env:CgbRoot\jdk8\bin\java.exe") { $env:JAVA_HOME = "$env:CgbRoot\jdk8" }
+# 将有效的 JAVA_HOME 加到当前窗口的 PATH 前面。
+if ($env:JAVA_HOME -and (Test-Path -LiteralPath "$env:JAVA_HOME\bin\java.exe")) { $env:Path = "$env:JAVA_HOME\bin;$env:Path" }
+# 启动程序，最大堆内存为 16 GB。
+java -Xmx16g -cp "target\ufa-epitree-1.0.0.jar;$deps" egps.plugin.unified.SarsCov2MainFrame
+```
+
+弹出文件选择框后，选择本机的数据包。主窗口显示数据即启动成功。
