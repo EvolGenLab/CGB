@@ -1,4 +1,4 @@
-# UFA-EpiTree 1.0 快速运行指南
+# UFA-EpiTree 快速运行指南
 
 按系统选择 [Windows](#windows) 或 [Linux 和 macOS](#linux-和-macos)。两个项目共用同一份 CGB 仓库和开发工具，分别构建和启动。
 
@@ -58,7 +58,7 @@ New-Item -ItemType Directory -Path maven3
 tar.exe -xf maven3.zip -C maven3 --strip-components 1
 ```
 
-### 3. 构建 UFA-EpiTree 1.0
+### 3. 构建 UFA-EpiTree
 
 首次运行、更新代码或移动仓库后执行。若版本不符或命令找不到，回到第 2 步补齐对应工具。看到 `BUILD SUCCESS` 再启动。
 
@@ -80,7 +80,7 @@ if (-not (Test-Path -LiteralPath $mvn)) { $mvn = 'mvn' }
 Pop-Location
 ```
 
-### 4. 启动 UFA-EpiTree 1.0
+### 4. 启动 CGB 1.0
 
 构建成功后，已永久保存路径的用户下次可直接执行本节。若未保存，先在新窗口设置 `$env:CgbRoot`。
 
@@ -99,9 +99,9 @@ java -Xmx16g -cp "target\ufa-epitree-1.0.0.jar;$deps" egps.plugin.unified.SarsCo
 
 弹出文件选择框后，选择本机的数据包。主窗口显示数据即启动成功。
 
-### 5. 命令行流程（testFiles）
+### 5. 构建 UFA-EpiTree
 
-下面 4 条命令对应 UFA 命令行流程的步骤 3–6。`testFiles/fastaDir/` 只包含步骤 3、4 使用的 `denovod1.fas`；`append1.fas` 留在 `testFiles/` 中，供步骤 6 使用。两个 fasta 都含参考序列 `NC_045512`，不要混放在 `-fastaDir` 中。命令输出直接写入 `testFiles/`，不创建 `CGBDenovo/`、`dataInfoDenovo/`、`logs/` 等目录。
+`testFiles/fastaDir/` 只包含步骤 1、2 使用的 `denovod1.fas`；`append1.fas` 留在 `testFiles/` 中，供步骤 4 使用。两个 fasta 都含参考序列 `NC_045512`，不要混放在 `-fastaDir` 中。命令输出直接写入 `testFiles/`，不创建 `CGBDenovo/`、`dataInfoDenovo/`、`logs/` 等目录。
 
 先完成上面的构建并生成 `UFA-EpiTree/target/classpath.txt`，且当前 `java -version` 为 1.8；`-Xmx8g` 可按机器内存调整。
 
@@ -111,20 +111,20 @@ Set-Location -LiteralPath "$env:CgbRoot\UFA-EpiTree\testFiles"
 $deps = (Get-Content "$env:CgbRoot\UFA-EpiTree\target\classpath.txt" -Raw -ErrorAction Stop).Trim()
 $classpath = "$env:CgbRoot\UFA-EpiTree\target\ufa-epitree-1.0.0.jar;$deps"
 
-# 步骤 3：从零建树。
+# 步骤 1：从零建树。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI -fastaDir fastaDir -numOfThread 2 -outNwkFile cgbDenovo1.nwk -outTotalInforFile dataInfoDenovo.txt -refGenomeFile 045512.fasta -targetRegion 100_29800 -totalInforFile dataInfo1.txt -ancestorFile ancestorSequence.tsv -fastaFileContainsOutgroup outGroup.fas
 
-# 步骤 4：生成接口文件。
+# 步骤 2：生成接口文件。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.MainAnalysisCLI -fastaDir fastaDir -refGenomeFile 045512.fasta -totalInforFile dataInfo1.txt -inputRerootedTreeFile cgbDenovo1.nwk.rerooted.nwk
 
-# 步骤 5：节点分离与时间推断。
+# 步骤 3：节点分离与时间推断。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNodesQuicklyCLI -existedMainDataFile mainDataFile.txt -existedAccesionNumberFile accessionNumbers.txt -inforFile dataInfoDenovo.txt -infer -cgbidFile empty.txt
 
-# 步骤 6：追加新序列。
+# 步骤 4：追加新序列。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree -existedAccesionNumberFile accessionNumbers.afterInferTime.txt -existedMainDataFile mainDataFile.afterInferTime.txt -newInforFile dataInfo1.txt -inputData "fasta:append1.fas" -noti
 ```
 
-> 步骤 3 的汇总信息输出使用 `dataInfoDenovo.txt`，不要用 `datainfo1.txt`（Windows 文件名不区分大小写，会和输入 `dataInfo1.txt` 冲突）。`empty.txt` 是步骤 5 所需的空文件。步骤 6 完成后，最终文件为 `testFiles/mainDataFile_newNotInfer.txt` 和 `testFiles/accessionNumbers_newNotInfer.txt`。
+> 步骤 1 的汇总信息输出使用 `dataInfoDenovo.txt`，不要用 `datainfo1.txt`（Windows 文件名不区分大小写，会和输入 `dataInfo1.txt` 冲突）。`empty.txt` 是步骤 3 所需的空文件。步骤 4 完成后，最终文件为 `testFiles/mainDataFile_newNotInfer.txt` 和 `testFiles/accessionNumbers_newNotInfer.txt`。
 
 ### 修改或删除永久路径
 
@@ -240,7 +240,7 @@ java -Xmx16g -cp "target/ufa-epitree-1.0.0.jar:$deps" egps.plugin.unified.SarsCo
 
 ### 6. 命令行流程（testFiles）
 
-下面 4 条命令对应 UFA 命令行流程的步骤 3–6。`testFiles/fastaDir/` 只包含步骤 3、4 使用的 `denovod1.fas`；`append1.fas` 留在 `testFiles/` 中，供步骤 6 使用。两个 fasta 都含参考序列 `NC_045512`，不要混放在 `-fastaDir` 中。命令输出直接写入 `testFiles/`，不创建其他目录。
+下面 4 条命令对应 UFA 命令行流程的步骤 1–4。`testFiles/fastaDir/` 只包含步骤 1、2 使用的 `denovod1.fas`；`append1.fas` 留在 `testFiles/` 中，供步骤 4 使用。两个 fasta 都含参考序列 `NC_045512`，不要混放在 `-fastaDir` 中。命令输出直接写入 `testFiles/`，不创建其他目录。
 
 先完成上面的构建并生成 `UFA-EpiTree/target/classpath.txt`，且当前 `java -version` 为 1.8；`-Xmx8g` 可按机器内存调整。
 
@@ -250,17 +250,17 @@ cd "$CgbRoot/UFA-EpiTree/testFiles"
 deps=$(cat "$CgbRoot/UFA-EpiTree/target/classpath.txt")
 classpath="$CgbRoot/UFA-EpiTree/target/ufa-epitree-1.0.0.jar:$deps"
 
-# 步骤 3：从零建树。
+# 步骤 1：从零建树。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI -fastaDir fastaDir -numOfThread 2 -outNwkFile cgbDenovo1.nwk -outTotalInforFile dataInfoDenovo.txt -refGenomeFile 045512.fasta -targetRegion 100_29800 -totalInforFile dataInfo1.txt -ancestorFile ancestorSequence.tsv -fastaFileContainsOutgroup outGroup.fas
 
-# 步骤 4：生成接口文件。
+# 步骤 2：生成接口文件。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.MainAnalysisCLI -fastaDir fastaDir -refGenomeFile 045512.fasta -totalInforFile dataInfo1.txt -inputRerootedTreeFile cgbDenovo1.nwk.rerooted.nwk
 
-# 步骤 5：节点分离与时间推断。
+# 步骤 3：节点分离与时间推断。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNodesQuicklyCLI -existedMainDataFile mainDataFile.txt -existedAccesionNumberFile accessionNumbers.txt -inforFile dataInfoDenovo.txt -infer -cgbidFile empty.txt
 
-# 步骤 6：追加新序列。
+# 步骤 4：追加新序列。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree -existedAccesionNumberFile accessionNumbers.afterInferTime.txt -existedMainDataFile mainDataFile.afterInferTime.txt -newInforFile dataInfo1.txt -inputData "fasta:append1.fas" -noti
 ```
 
-> 步骤 3 的汇总信息输出使用 `dataInfoDenovo.txt`，与输入 `dataInfo1.txt` 区分。`empty.txt` 是步骤 5 所需的空文件。步骤 6 完成后，最终文件为 `testFiles/mainDataFile_newNotInfer.txt` 和 `testFiles/accessionNumbers_newNotInfer.txt`。
+> 步骤 1 的汇总信息输出使用 `dataInfoDenovo.txt`，与输入 `dataInfo1.txt` 区分。`empty.txt` 是步骤 3 所需的空文件。步骤 4 完成后，最终文件为 `testFiles/mainDataFile_newNotInfer.txt` 和 `testFiles/accessionNumbers_newNotInfer.txt`。
