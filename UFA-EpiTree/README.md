@@ -124,7 +124,14 @@ java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNod
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree -existedAccesionNumberFile accessionNumbers.afterInferTime.txt -existedMainDataFile mainDataFile.afterInferTime.txt -newInforFile dataInfo1.txt -inputData "fasta:appendFastaDir/append1.fas" -noti
 ```
 
-> 步骤 1 的汇总信息输出使用 `dataInfoDenovo.txt`，不要用 `datainfo1.txt`（Windows 文件名不区分大小写，会和输入 `dataInfo1.txt` 冲突）。`empty.txt` 是步骤 3 所需的空文件。步骤 4 完成后，最终文件为 `testFiles/mainDataFile_newNotInfer.txt` 和 `testFiles/accessionNumbers_newNotInfer.txt`。
+**各步骤的输入输出**
+
+- 步骤 1（从零建树）：输入 `denovoFastaDir/denovod1.fas`、`dataInfo1.txt`、`NC_045512.fasta`、`ancestorSequence.tsv`、`outGroup.fas`；输出 `cgbDenovo1.nwk`、`cgbDenovo1.nwk.rerooted.nwk`、`dataInfoDenovo.txt`。
+- 步骤 2（生成接口文件）：输入 `denovoFastaDir/denovod1.fas`、`NC_045512.fasta`、`dataInfo1.txt`、`cgbDenovo1.nwk.rerooted.nwk`；输出 `mainDataFile.txt`、`accessionNumbers.txt`。
+- 步骤 3（节点分离与时间推断）：输入 `mainDataFile.txt`、`accessionNumbers.txt`、`dataInfoDenovo.txt`、`empty.txt`；主要输出 `mainDataFile.afterInferTime.txt`、`accessionNumbers.afterInferTime.txt`，另有若干中间文件。
+- 步骤 4（追加新序列）：输入 `mainDataFile.afterInferTime.txt`、`accessionNumbers.afterInferTime.txt`、`dataInfo1.txt`、`appendFastaDir/append1.fas`；主要输出 `mainDataFile_newNotInfer.txt`、`accessionNumbers_newNotInfer.txt`，另有 `*_before_runOptimalProcedure.*`、`putative_error_sequences.txt` 等中间文件。
+
+`denovod1.fas` 是初始建树序列，`append1.fas` 只在步骤 4 使用；`dataInfo1.txt` 是原始样本信息，步骤 2、4 也会读取；`NC_045512.fasta` 是参考基因组；`ancestorSequence.tsv` 是祖先序列；`outGroup.fas` 提供参考序列和外群用于定根；`empty.txt` 是步骤 3 所需的空 CGB ID 列表。`dataInfoDenovo.txt` 是步骤 1 生成的建树汇总信息，供步骤 3 使用；**不要将它命名为 `datainfo1.txt`**，Windows 文件名不区分大小写，会与输入 `dataInfo1.txt` 冲突并覆盖它。
 
 ### 修改或删除永久路径
 
@@ -263,4 +270,11 @@ java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNod
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree -existedAccesionNumberFile accessionNumbers.afterInferTime.txt -existedMainDataFile mainDataFile.afterInferTime.txt -newInforFile dataInfo1.txt -inputData "fasta:appendFastaDir/append1.fas" -noti
 ```
 
-> 步骤 1 的汇总信息输出使用 `dataInfoDenovo.txt`，与输入 `dataInfo1.txt` 区分。`empty.txt` 是步骤 3 所需的空文件。步骤 4 完成后，最终文件为 `testFiles/mainDataFile_newNotInfer.txt` 和 `testFiles/accessionNumbers_newNotInfer.txt`。
+**各步骤的输入输出**
+
+- 步骤 1（从零建树）：输入 `denovoFastaDir/denovod1.fas`、`dataInfo1.txt`、`NC_045512.fasta`、`ancestorSequence.tsv`、`outGroup.fas`；输出 `cgbDenovo1.nwk`、`cgbDenovo1.nwk.rerooted.nwk`、`dataInfoDenovo.txt`。
+- 步骤 2（生成接口文件）：输入 `denovoFastaDir/denovod1.fas`、`NC_045512.fasta`、`dataInfo1.txt`、`cgbDenovo1.nwk.rerooted.nwk`；输出 `mainDataFile.txt`、`accessionNumbers.txt`。
+- 步骤 3（节点分离与时间推断）：输入 `mainDataFile.txt`、`accessionNumbers.txt`、`dataInfoDenovo.txt`、`empty.txt`；主要输出 `mainDataFile.afterInferTime.txt`、`accessionNumbers.afterInferTime.txt`，另有若干中间文件。
+- 步骤 4（追加新序列）：输入 `mainDataFile.afterInferTime.txt`、`accessionNumbers.afterInferTime.txt`、`dataInfo1.txt`、`appendFastaDir/append1.fas`；主要输出 `mainDataFile_newNotInfer.txt`、`accessionNumbers_newNotInfer.txt`，另有 `*_before_runOptimalProcedure.*`、`putative_error_sequences.txt` 等中间文件。
+
+`denovod1.fas` 是初始建树序列，`append1.fas` 只在步骤 4 使用；`dataInfo1.txt` 是原始样本信息，步骤 2、4 也会读取；`NC_045512.fasta` 是参考基因组；`ancestorSequence.tsv` 是祖先序列；`outGroup.fas` 提供参考序列和外群用于定根；`empty.txt` 是步骤 3 所需的空 CGB ID 列表。`dataInfoDenovo.txt` 是步骤 1 生成的建树汇总信息，供步骤 3 使用；**不要将它命名为 `datainfo1.txt`**，Windows 文件名不区分大小写，会与输入 `dataInfo1.txt` 冲突并覆盖它。
