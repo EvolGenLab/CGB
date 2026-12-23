@@ -41,8 +41,8 @@ git -C "$env:CgbRoot" pull --ff-only
 ```powershell
 # 进入仓库根目录。
 Set-Location -LiteralPath $env:CgbRoot -ErrorAction Stop
-# 从 Amazon 下载 JDK 8。构建需要 javac，只有 JRE 时也要下载。
-curl.exe -fL https://corretto.aws/downloads/latest/amazon-corretto-8-x64-windows-jdk.zip -o jdk8.zip
+# 从 BellSoft 下载带 JavaFX 的 JDK 8 Full（构建需要 javac，只有 JRE 时也要下载）。
+curl.exe -fL https://download.bell-sw.com/java/8u514+5/bellsoft-jdk8u514+5-windows-amd64-full.zip -o jdk8.zip
 # 创建目录并将 JDK 解压到 jdk8。
 New-Item -ItemType Directory -Path jdk8
 tar.exe -xf jdk8.zip -C jdk8 --strip-components 1
@@ -151,18 +151,18 @@ git -C "$CgbRoot" pull --ff-only
 
 已有 JDK 8 和 Maven 3.9+ 时跳到第 3 步。两个项目共用以下工具，每项只需下载一次。
 
-**下载 JDK 8**　根据系统和处理器（x64 或 ARM64）下载 [Amazon Corretto 8](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/downloads-list.html)，解压到仓库的 `jdk8` 目录。
+**下载 JDK 8**　下载带 JavaFX 的 [BellSoft Liberica JDK 8 Full](https://bell-sw.com/pages/downloads/)（Linux x64、macOS x64/Apple Silicon），解压到仓库的 `jdk8` 目录。Linux ARM64 没有 Full 构建，请手动安装其他带 JavaFX 的 JDK 8。
 
 ```bash
 case "$(uname -s)-$(uname -m)" in
-  Linux-x86_64) jdk=x64-linux ;;
-  Linux-aarch64|Linux-arm64) jdk=aarch64-linux ;;
-  Darwin-x86_64) jdk=x64-macos ;;
-  Darwin-arm64) jdk=aarch64-macos ;;
-  *) jdk='' && echo '请手动下载适合本机的 JDK 8' ;;
+  Linux-x86_64) jdk=linux-amd64-full ;;
+  Darwin-x86_64) jdk=macos-amd64-full ;;
+  Darwin-arm64) jdk=macos-aarch64-full ;;
+  Linux-aarch64|Linux-arm64) jdk='' && echo 'Linux ARM64 请手动安装其他带 JavaFX 的 JDK 8' ;;
+  *) jdk='' && echo '请手动下载适合本机的带 JavaFX 的 JDK 8' ;;
 esac
 cd "$CgbRoot" && [ -n "$jdk" ] &&
-curl -fL "https://corretto.aws/downloads/latest/amazon-corretto-8-${jdk}-jdk.tar.gz" -o jdk8.tar.gz &&
+curl -fL "https://download.bell-sw.com/java/8u514+5/bellsoft-jdk8u514+5-${jdk}.tar.gz" -o jdk8.tar.gz &&
 mkdir jdk8 && tar -xzf jdk8.tar.gz -C jdk8 --strip-components=1
 ```
 

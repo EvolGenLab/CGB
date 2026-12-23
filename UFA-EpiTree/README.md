@@ -36,13 +36,13 @@ git -C "$env:CgbRoot" pull --ff-only
 
 ### 2. 准备 JDK 8 和 Maven（按需下载）
 
-已有 JDK 8 和 Maven 3.9+ 时直接跳到第 3 步。只缺一项就只执行对应代码块。
+已有带 JavaFX 的 JDK 8 和 Maven 3.9+ 时直接跳到第 3 步。只缺一项就只执行对应代码块。UFA-EpiTree 使用 JavaFX；Amazon Corretto 8 不含 JavaFX，请使用带 JavaFX 的 JDK 8，下面的下载使用 BellSoft Liberica JDK 8 Full。
 
 ```powershell
 # 进入仓库根目录。
 Set-Location -LiteralPath $env:CgbRoot -ErrorAction Stop
-# 从 Amazon 下载 JDK 8。构建需要 javac，只有 JRE 时也要下载。
-curl.exe -fL https://corretto.aws/downloads/latest/amazon-corretto-8-x64-windows-jdk.zip -o jdk8.zip
+# 从 BellSoft 下载带 JavaFX 的 JDK 8 Full（构建需要 javac，只有 JRE 时也要下载）。
+curl.exe -fL https://download.bell-sw.com/java/8u514+5/bellsoft-jdk8u514+5-windows-amd64-full.zip -o jdk8.zip
 # 创建目录并将 JDK 解压到 jdk8。
 New-Item -ItemType Directory -Path jdk8
 tar.exe -xf jdk8.zip -C jdk8 --strip-components 1
@@ -131,7 +131,7 @@ java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExis
 - 步骤 3（节点分离与时间推断）：输入 `mainDataFile.txt`、`accessionNumbers.txt`、`dataInfoDenovo.txt`、`empty.txt`；主要输出 `mainDataFile.afterInferTime.txt`、`accessionNumbers.afterInferTime.txt`，另有若干中间文件。
 - 步骤 4（追加新序列）：输入 `mainDataFile.afterInferTime.txt`、`accessionNumbers.afterInferTime.txt`、`dataInfo1.txt`、`appendFastaDir/append1.fas`；主要输出 `mainDataFile_newNotInfer.txt`、`accessionNumbers_newNotInfer.txt`，另有 `*_before_runOptimalProcedure.*`、`putative_error_sequences.txt` 等中间文件。
 
-`denovod1.fas` 是初始建树序列，`append1.fas` 只在步骤 4 使用；`dataInfo1.txt` 是原始样本信息，步骤 2、4 也会读取；`NC_045512.fasta` 是参考基因组；`ancestorSequence.tsv` 是祖先序列；`outGroup.fas` 提供参考序列和外群用于定根；`empty.txt` 是步骤 3 所需的空 CGB ID 列表。`dataInfoDenovo.txt` 是步骤 1 生成的建树汇总信息，供步骤 3 使用；**不要将它命名为 `datainfo1.txt`**，Windows 文件名不区分大小写，会与输入 `dataInfo1.txt` 冲突并覆盖它。
+`denovod1.fas` 是初始建树序列，`append1.fas` 只在步骤 4 使用；`dataInfo1.txt` 是原始样本信息，步骤 2、4 也会读取；`NC_045512.fasta` 是参考基因组；`ancestorSequence.tsv` 是祖先序列；`outGroup.fas` 提供参考序列和外群用于定根；`empty.txt` 是步骤 3 所需的空 CGB ID 列表。`dataInfoDenovo.txt` 是步骤 1 生成的建树汇总信息，供步骤 3 使用。
 
 ### 修改或删除永久路径
 
@@ -183,20 +183,20 @@ git -C "$CgbRoot" pull --ff-only
 
 ### 2. 准备 JDK 8 和 Maven（按需下载）
 
-已有 JDK 8 和 Maven 3.9+ 时跳到第 3 步。两个项目共用以下工具，每项只需下载一次。
+已有带 JavaFX 的 JDK 8 和 Maven 3.9+ 时跳到第 3 步。两个项目共用以下工具，每项只需下载一次。UFA-EpiTree 使用 JavaFX；Amazon Corretto 8 不含 JavaFX，请使用带 JavaFX 的 JDK 8，下面的下载使用 BellSoft Liberica JDK 8 Full。
 
-**下载 JDK 8**　根据系统和处理器（x64 或 ARM64）下载 [Amazon Corretto 8](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/downloads-list.html)，解压到仓库的 `jdk8` 目录。
+**下载 JDK 8**　下载带 JavaFX 的 [BellSoft Liberica JDK 8 Full](https://bell-sw.com/pages/downloads/)（Linux x64、macOS x64/Apple Silicon），解压到仓库的 `jdk8` 目录。Linux ARM64 没有 Full 构建，请手动安装其他带 JavaFX 的 JDK 8。
 
 ```bash
 case "$(uname -s)-$(uname -m)" in
-  Linux-x86_64) jdk=x64-linux ;;
-  Linux-aarch64|Linux-arm64) jdk=aarch64-linux ;;
-  Darwin-x86_64) jdk=x64-macos ;;
-  Darwin-arm64) jdk=aarch64-macos ;;
-  *) jdk='' && echo '请手动下载适合本机的 JDK 8' ;;
+  Linux-x86_64) jdk=linux-amd64-full ;;
+  Darwin-x86_64) jdk=macos-amd64-full ;;
+  Darwin-arm64) jdk=macos-aarch64-full ;;
+  Linux-aarch64|Linux-arm64) jdk='' && echo 'Linux ARM64 请手动安装其他带 JavaFX 的 JDK 8' ;;
+  *) jdk='' && echo '请手动下载适合本机的带 JavaFX 的 JDK 8' ;;
 esac
 cd "$CgbRoot" && [ -n "$jdk" ] &&
-curl -fL "https://corretto.aws/downloads/latest/amazon-corretto-8-${jdk}-jdk.tar.gz" -o jdk8.tar.gz &&
+curl -fL "https://download.bell-sw.com/java/8u514+5/bellsoft-jdk8u514+5-${jdk}.tar.gz" -o jdk8.tar.gz &&
 mkdir jdk8 && tar -xzf jdk8.tar.gz -C jdk8 --strip-components=1
 ```
 
@@ -277,4 +277,4 @@ java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExis
 - 步骤 3（节点分离与时间推断）：输入 `mainDataFile.txt`、`accessionNumbers.txt`、`dataInfoDenovo.txt`、`empty.txt`；主要输出 `mainDataFile.afterInferTime.txt`、`accessionNumbers.afterInferTime.txt`，另有若干中间文件。
 - 步骤 4（追加新序列）：输入 `mainDataFile.afterInferTime.txt`、`accessionNumbers.afterInferTime.txt`、`dataInfo1.txt`、`appendFastaDir/append1.fas`；主要输出 `mainDataFile_newNotInfer.txt`、`accessionNumbers_newNotInfer.txt`，另有 `*_before_runOptimalProcedure.*`、`putative_error_sequences.txt` 等中间文件。
 
-`denovod1.fas` 是初始建树序列，`append1.fas` 只在步骤 4 使用；`dataInfo1.txt` 是原始样本信息，步骤 2、4 也会读取；`NC_045512.fasta` 是参考基因组；`ancestorSequence.tsv` 是祖先序列；`outGroup.fas` 提供参考序列和外群用于定根；`empty.txt` 是步骤 3 所需的空 CGB ID 列表。`dataInfoDenovo.txt` 是步骤 1 生成的建树汇总信息，供步骤 3 使用；**不要将它命名为 `datainfo1.txt`**，Windows 文件名不区分大小写，会与输入 `dataInfo1.txt` 冲突并覆盖它。
+`denovod1.fas` 是初始建树序列，`append1.fas` 只在步骤 4 使用；`dataInfo1.txt` 是原始样本信息，步骤 2、4 也会读取；`NC_045512.fasta` 是参考基因组；`ancestorSequence.tsv` 是祖先序列；`outGroup.fas` 提供参考序列和外群用于定根；`empty.txt` 是步骤 3 所需的空 CGB ID 列表。`dataInfoDenovo.txt` 是步骤 1 生成的建树汇总信息，供步骤 3 使用。
