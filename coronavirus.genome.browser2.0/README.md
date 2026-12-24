@@ -1,8 +1,14 @@
 # CGB 2.0 快速运行指南
 
+**简体中文** | [English](./README.en.md)
+
 按系统选择 [Windows](#windows) 或 [Linux 和 macOS](#linux-和-macos)。两个项目共用同一份 CGB 仓库和开发工具，分别构建和启动。
 
+CGB 2.0 直接使用随仓库提供的 `vendor/maven/cgb/ufa-epitree/1.0.0/ufa-epitree.jar`，无需先构建 UFA-EpiTree。`.m2repo/cgb/ufa-epitree/1.0.0/` 中保留同名副本。
+
 ## Windows
+
+[English · Windows](./README.en.md#windows)
 
 ### 设置仓库根目录
 
@@ -94,7 +100,7 @@ if (Test-Path -LiteralPath "$env:CgbRoot\jdk8\bin\java.exe") { $env:JAVA_HOME = 
 # 将有效的 JAVA_HOME 加到当前窗口的 PATH 前面。
 if ($env:JAVA_HOME -and (Test-Path -LiteralPath "$env:JAVA_HOME\bin\java.exe")) { $env:Path = "$env:JAVA_HOME\bin;$env:Path" }
 # 启动程序，最大堆内存为 16 GB。
-java -Xmx16g -cp "target\classes;target\cgb2-1.0.0.jar;$deps" genBrowser2.gui.main.GenBrowser2MainFrame
+java -Xmx16g -cp "target\classes;target\cgb2.0.jar;$deps" genBrowser2.gui.main.GenBrowser2MainFrame
 ```
 
 弹出文件选择框后，选择本机的数据包。主窗口显示数据即启动成功。
@@ -118,6 +124,8 @@ Remove-Item Env:CgbRoot -ErrorAction SilentlyContinue
 其他已打开的终端请关闭后重新打开。
 
 ## Linux 和 macOS
+
+[English · Linux and macOS](./README.en.md#linux-and-macos)
 
 以下命令适用于 Linux 桌面和 macOS 的 Bash 或 Zsh 终端。请先准备 Git、curl 和 tar。
 
@@ -206,7 +214,7 @@ mvn clean package dependency:build-classpath -Dmdep.outputFile=target/classpath.
 ```bash
 cd "$CgbRoot/coronavirus.genome.browser2.0" &&
 deps=$(cat target/classpath.txt) &&
-java -Xmx16g -cp "target/classes:target/cgb2-1.0.0.jar:$deps" genBrowser2.gui.main.GenBrowser2MainFrame
+java -Xmx16g -cp "target/classes:target/cgb2.0.jar:$deps" genBrowser2.gui.main.GenBrowser2MainFrame
 ```
 
 在图形界面中选择本机的数据包，主窗口显示数据即启动成功。

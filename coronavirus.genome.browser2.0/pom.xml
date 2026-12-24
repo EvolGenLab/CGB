@@ -16,6 +16,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
+    <ufa.jar>${project.basedir}/vendor/maven/cgb/ufa-epitree/1.0.0/ufa-epitree.jar</ufa.jar>
   </properties>
 
   <repositories>
@@ -46,11 +47,13 @@
 
   <dependencies>
 
-    <!-- 2.0 运行时用到 1.0 的 ncov/unified 代码 → 引用 UFA-EpiTree 打包好的 JAR（其包含全部 egps.* 代码，随工程交付） -->
+    <!-- 随附的 ufa-epitree.jar 不带版本后缀，不能按 Maven 仓库的默认文件名解析。 -->
     <dependency>
       <groupId>cgb</groupId>
       <artifactId>ufa-epitree</artifactId>
       <version>1.0.0</version>
+      <scope>system</scope>
+      <systemPath>${ufa.jar}</systemPath>
     </dependency>
 
     <!-- eGPS 平台（二进制 JAR 随工程交付；egps.common / egps.shell 等平台类） -->
@@ -105,6 +108,7 @@
   </dependencies>
 
   <build>
+    <finalName>cgb2.0</finalName>
     <plugins>
       <plugin>
         <artifactId>maven-resources-plugin</artifactId>

@@ -1,8 +1,12 @@
 # UFA-EpiTree 快速运行指南
 
+**简体中文** | [English](./README.en.md)
+
 按系统选择 [Windows](#windows) 或 [Linux 和 macOS](#linux-和-macos)。两个项目共用同一份 CGB 仓库和开发工具，分别构建和启动。
 
 ## Windows
+
+[English · Windows](./README.en.md#windows)
 
 ### 设置仓库根目录
 
@@ -94,7 +98,7 @@ if (Test-Path -LiteralPath "$env:CgbRoot\jdk8\bin\java.exe") { $env:JAVA_HOME = 
 # 将有效的 JAVA_HOME 加到当前窗口的 PATH 前面。
 if ($env:JAVA_HOME -and (Test-Path -LiteralPath "$env:JAVA_HOME\bin\java.exe")) { $env:Path = "$env:JAVA_HOME\bin;$env:Path" }
 # 启动程序，最大堆内存为 16 GB。
-java -Xmx16g -cp "target\ufa-epitree-1.0.0.jar;$deps" egps.plugin.unified.SarsCov2MainFrame
+java -Xmx16g -cp "target\ufa-epitree.jar;$deps" egps.plugin.unified.SarsCov2MainFrame
 ```
 
 弹出文件选择框后，选择本机的数据包。主窗口显示数据即启动成功。
@@ -109,7 +113,7 @@ java -Xmx16g -cp "target\ufa-epitree-1.0.0.jar;$deps" egps.plugin.unified.SarsCo
 # 如 $env:CgbRoot 尚未设置，请先执行手册开头的赋值命令。
 Set-Location -LiteralPath "$env:CgbRoot\UFA-EpiTree\testFiles"
 $deps = (Get-Content "$env:CgbRoot\UFA-EpiTree\target\classpath.txt" -Raw -ErrorAction Stop).Trim()
-$classpath = "$env:CgbRoot\UFA-EpiTree\target\ufa-epitree-1.0.0.jar;$deps"
+$classpath = "$env:CgbRoot\UFA-EpiTree\target\ufa-epitree.jar;$deps"
 
 # 步骤 1：从零建树。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI -fastaDir denovoFastaDir -numOfThread 2 -outNwkFile cgbDenovo1.nwk -outTotalInforFile dataInfoDenovo.txt -refGenomeFile NC_045512.fasta -targetRegion 100_29800 -totalInforFile dataInfo1.txt -ancestorFile ancestorSequence.tsv -fastaFileContainsOutgroup outGroup.fas
@@ -152,6 +156,8 @@ Remove-Item Env:CgbRoot -ErrorAction SilentlyContinue
 其他已打开的终端请关闭后重新打开。
 
 ## Linux 和 macOS
+
+[English · Linux and macOS](./README.en.md#linux-and-macos)
 
 以下命令适用于 Linux 桌面和 macOS 的 Bash 或 Zsh 终端。请先准备 Git、curl 和 tar。
 
@@ -240,7 +246,7 @@ mvn clean package dependency:build-classpath -Dmdep.outputFile=target/classpath.
 ```bash
 cd "$CgbRoot/UFA-EpiTree" &&
 deps=$(cat target/classpath.txt) &&
-java -Xmx16g -cp "target/ufa-epitree-1.0.0.jar:$deps" egps.plugin.unified.SarsCov2MainFrame
+java -Xmx16g -cp "target/ufa-epitree.jar:$deps" egps.plugin.unified.SarsCov2MainFrame
 ```
 
 在图形界面中选择本机的数据包，主窗口显示数据即启动成功。
@@ -255,7 +261,7 @@ java -Xmx16g -cp "target/ufa-epitree-1.0.0.jar:$deps" egps.plugin.unified.SarsCo
 # 如 CgbRoot 尚未设置，请先执行手册开头的 export 命令。
 cd "$CgbRoot/UFA-EpiTree/testFiles"
 deps=$(cat "$CgbRoot/UFA-EpiTree/target/classpath.txt")
-classpath="$CgbRoot/UFA-EpiTree/target/ufa-epitree-1.0.0.jar:$deps"
+classpath="$CgbRoot/UFA-EpiTree/target/ufa-epitree.jar:$deps"
 
 # 步骤 1：从零建树。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromScratchCLI -fastaDir denovoFastaDir -numOfThread 2 -outNwkFile cgbDenovo1.nwk -outTotalInforFile dataInfoDenovo.txt -refGenomeFile NC_045512.fasta -targetRegion 100_29800 -totalInforFile dataInfo1.txt -ancestorFile ancestorSequence.tsv -fastaFileContainsOutgroup outGroup.fas
