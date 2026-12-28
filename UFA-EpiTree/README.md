@@ -130,6 +130,23 @@ java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNod
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree -existedAccesionNumberFile accessionNumbers.afterInferTime.txt -existedMainDataFile mainDataFile.afterInferTime.txt -newInforFile dataInfo1.txt -inputData "fasta:appendFastaDir/append1.fas" -noti
 ```
 
+**Step 4 options**
+
+| Option | Description |
+| --- | --- |
+| `-existedMainDataFile <file>` | Existing main data file (tree). |
+| `-existedAccesionNumberFile <file>` | Existing accession-number file that accompanies the tree. |
+| `-newInforFile <file>` | New total strain-information file; used to look up collection date, location, etc. for new accessions. |
+| `-inputData <value>` | New sequences to append. Use `fasta:<file-or-directory>` or `acc:<accession-file>;<final-states-index-file>`. |
+| `-noti` | Skip final time inference; writes `mainDataFile_newNotInfer.txt` and `accessionNumbers_newNotInfer.txt`. Without it, writes `mainDataFile_newInfer.txt` and `accessionNumbers_newInfer.txt`. |
+| `-accelerate` | Enable search acceleration (branch pruning; not a multithreading option). |
+| `-multiT4inferTime` | Use multiple threads to infer internal node dates after appending; not used when `-noti` is set. |
+| `-searchMethod multipleClade` | Use the multipleClade search method; only applies to `acc:` input. |
+| `-multiT4multiClades <n>` | Number of threads used for multiple-clade search, for example `8`; use together with `multipleClade`. |
+| `-polish` | Run polish after appending. |
+
+The example above uses FASTA input and `-noti`; it therefore produces `mainDataFile_newNotInfer.txt` and `accessionNumbers_newNotInfer.txt`. The `-searchMethod` and `-multiT4multiClades` options do not apply to FASTA input.
+
 **Inputs and outputs**
 
 | Step | Input files | Main output files |
@@ -285,6 +302,23 @@ java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNod
 # Step 4: Add new sequences to the existing tree.
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree -existedAccesionNumberFile accessionNumbers.afterInferTime.txt -existedMainDataFile mainDataFile.afterInferTime.txt -newInforFile dataInfo1.txt -inputData "fasta:appendFastaDir/append1.fas" -noti
 ```
+
+**Step 4 options**
+
+| Option | Description |
+| --- | --- |
+| `-existedMainDataFile <file>` | Existing main data file (tree). |
+| `-existedAccesionNumberFile <file>` | Existing accession-number file that accompanies the tree. |
+| `-newInforFile <file>` | New total strain-information file; used to look up collection date, location, etc. for new accessions. |
+| `-inputData <value>` | New sequences to append. Use `fasta:<file-or-directory>` or `acc:<accession-file>;<final-states-index-file>`. |
+| `-noti` | Skip final time inference; writes `mainDataFile_newNotInfer.txt` and `accessionNumbers_newNotInfer.txt`. Without it, writes `mainDataFile_newInfer.txt` and `accessionNumbers_newInfer.txt`. |
+| `-accelerate` | Enable search acceleration (branch pruning; not a multithreading option). |
+| `-multiT4inferTime` | Use multiple threads to infer internal node dates after appending; not used when `-noti` is set. |
+| `-searchMethod multipleClade` | Use the multipleClade search method; only applies to `acc:` input. |
+| `-multiT4multiClades <n>` | Number of threads used for multiple-clade search, for example `8`; use together with `multipleClade`. |
+| `-polish` | Run polish after appending. |
+
+The example above uses FASTA input and `-noti`; it therefore produces `mainDataFile_newNotInfer.txt` and `accessionNumbers_newNotInfer.txt`. The `-searchMethod` and `-multiT4multiClades` options do not apply to FASTA input.
 
 **Inputs and outputs**
 

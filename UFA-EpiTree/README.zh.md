@@ -128,6 +128,23 @@ java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNod
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree -existedAccesionNumberFile accessionNumbers.afterInferTime.txt -existedMainDataFile mainDataFile.afterInferTime.txt -newInforFile dataInfo1.txt -inputData "fasta:appendFastaDir/append1.fas" -noti
 ```
 
+**步骤 4 参数说明**
+
+| 参数 | 说明 |
+| --- | --- |
+| `-existedMainDataFile <file>` | 已有的主数据文件（树）。 |
+| `-existedAccesionNumberFile <file>` | 与已有树配套的 accession 文件。 |
+| `-newInforFile <file>` | 新毒株总信息文件，用于按 accession 查询新序列的日期、地区等信息。 |
+| `-inputData <value>` | 待追加的新序列。必须带前缀：`fasta:<文件或目录>`，或 `acc:<accession文件>;<final-states索引文件>`。 |
+| `-noti` | 追加后不进行时间推断；输出 `mainDataFile_newNotInfer.txt`、`accessionNumbers_newNotInfer.txt`。不写该参数时，输出 `mainDataFile_newInfer.txt`、`accessionNumbers_newInfer.txt`。 |
+| `-accelerate` | 开启搜索加速（剪枝搜索，不是多线程参数）。 |
+| `-multiT4inferTime` | 追加完成后，用多线程推断内部节点时间；使用 `-noti` 时不会执行。 |
+| `-searchMethod multipleClade` | 使用 multi-clade 搜索方式；仅在 `-inputData` 为 `acc:` 时生效。 |
+| `-multiT4multiClades <n>` | 配合 `multipleClade` 使用，指定候选 clade 搜索线程数，例如 `8`。 |
+| `-polish` | 追加完成后执行 polish。 |
+
+注意：上面的示例使用 FASTA 输入和 `-noti`，所以输出是 `mainDataFile_newNotInfer.txt`、`accessionNumbers_newNotInfer.txt`；`-searchMethod` 和 `-multiT4multiClades` 在这种 FASTA 输入下不会生效。
+
 **各步骤的输入输出**
 
 - 步骤 1（从零建树）：输入 `denovoFastaDir/denovod1.fas`、`dataInfo1.txt`、`NC_045512.fasta`、`ancestorSequence.tsv`、`outGroup.fas`；输出 `cgbDenovo1.nwk`、`cgbDenovo1.nwk.rerooted.nwk`、`dataInfoDenovo.txt`。
@@ -275,6 +292,23 @@ java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.polish.DetachLeavesAndNod
 # 步骤 4：追加新序列。
 java -Xmx8g -cp "$classpath" egps.module.ncov.analysis.pipline.BuildTreeFromExistedTree -existedAccesionNumberFile accessionNumbers.afterInferTime.txt -existedMainDataFile mainDataFile.afterInferTime.txt -newInforFile dataInfo1.txt -inputData "fasta:appendFastaDir/append1.fas" -noti
 ```
+
+**步骤 4 参数说明**
+
+| 参数 | 说明 |
+| --- | --- |
+| `-existedMainDataFile <file>` | 已有的主数据文件（树）。 |
+| `-existedAccesionNumberFile <file>` | 与已有树配套的 accession 文件。 |
+| `-newInforFile <file>` | 新毒株总信息文件，用于按 accession 查询新序列的日期、地区等信息。 |
+| `-inputData <value>` | 待追加的新序列。必须带前缀：`fasta:<文件或目录>`，或 `acc:<accession文件>;<final-states索引文件>`。 |
+| `-noti` | 追加后不进行时间推断；输出 `mainDataFile_newNotInfer.txt`、`accessionNumbers_newNotInfer.txt`。不写该参数时，输出 `mainDataFile_newInfer.txt`、`accessionNumbers_newInfer.txt`。 |
+| `-accelerate` | 开启搜索加速（剪枝搜索，不是多线程参数）。 |
+| `-multiT4inferTime` | 追加完成后，用多线程推断内部节点时间；使用 `-noti` 时不会执行。 |
+| `-searchMethod multipleClade` | 使用 multi-clade 搜索方式；仅在 `-inputData` 为 `acc:` 时生效。 |
+| `-multiT4multiClades <n>` | 配合 `multipleClade` 使用，指定候选 clade 搜索线程数，例如 `8`。 |
+| `-polish` | 追加完成后执行 polish。 |
+
+注意：上面的示例使用 FASTA 输入和 `-noti`，所以输出是 `mainDataFile_newNotInfer.txt`、`accessionNumbers_newNotInfer.txt`；`-searchMethod` 和 `-multiT4multiClades` 在这种 FASTA 输入下不会生效。
 
 **各步骤的输入输出**
 
