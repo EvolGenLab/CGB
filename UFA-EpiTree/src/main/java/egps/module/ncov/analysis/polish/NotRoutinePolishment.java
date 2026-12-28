@@ -26,9 +26,7 @@ import egps.valuable.CGBNodeUtil;
  * 
 * @author zjw
 * @date 2024年3月18日
-*类说明 用来将RoutinePolish_PartSplitSameEngraft_MinHash加入到整体的polish中，但是由于这个polish速度太慢，
-*所以不能没事就跑一遍，只能是定期跑一次。如果要跑该polish的话，需要单独一个脚本，但是在添加序列过程中也会有
-*方法可以直接调用。
+*类说明 可选的额外 polish 承载类。
  */
 public class NotRoutinePolishment {
 
@@ -94,16 +92,7 @@ public class NotRoutinePolishment {
 
 	public void runAnalysis(Node4AppendTree root) {
 		List<ITreePolishment> polishments = new ArrayList<>();
-		polishments.add(new RoutinePolish_MergeScatteredMut());
-		polishments.add(new RoutinePolish_ProcessLineageMergeableMuts());
-		polishments.add(new RoutinePolish_ProcessLateralBranchMergeableMuts());
-		polishments.add(new RoutinePolish_EngraftSameStateNodes());
-		polishments.add(new RoutinePolish_FindSameStateNodesWithSplit());
-		polishments.add(new RoutinePolish_SPR_multipleThreads());
-		polishments.add(new RoutinePolish_ProcessLineageMergeableMuts());
-		polishments.add(new RoutinePolish_ProcessLateralBranchMergeableMuts());
-		// ======嫁接、mergeScattered等等其他polish是会产生平行无突变路径的,运行后必须调用RoutainPolish_MergeParallelNoMutPathAndRearrangeTopology========
-		polishments.add(new RoutinePolish_MergeParallelNoMutPathAndRearrangeTopology());		
+		polishments.add(new RoutinePolish_MergeParallelNoMutPathAndRearrangeTopology());
 		for (ITreePolishment iTreePolishment : polishments) {
 			try {
 				long startTime = System.currentTimeMillis();

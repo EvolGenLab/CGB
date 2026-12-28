@@ -26,21 +26,7 @@ public class RoutinePolishmentAfterAppendingSequences implements ITreePolishment
 
 	public RoutinePolishmentAfterAppendingSequences() {
 		polishments = new ArrayList<>();
-
-		// polishments.add(new RoutinePolish_DeleteNodeWithRepeatNames());
-		// FastEngraftTree与EngraftSameStateNodes功能一样，但是FastEngraftTree找到的不全，所以改用EngraftSameStateNodes
-		// polishments.add(new RoutinePolish_FastEngraftTree());
-		polishments.add(new RoutinePolish_MergeScatteredMut());
-		polishments.add(new RoutinePolish_ProcessLineageMergeableMuts());
-		polishments.add(new RoutinePolish_ProcessLateralBranchMergeableMuts());
-		polishments.add(new RoutinePolish_EngraftSameStateNodes());
-		polishments.add(new RoutinePolish_SPR_multipleThreads());
-		polishments.add(new RoutinePolish_ProcessLineageMergeableMuts());
-		polishments.add(new RoutinePolish_ProcessLateralBranchMergeableMuts());
-		// ======嫁接、mergeScattered等等其他polish是会产生平行无突变路径的,运行后必须调用RoutainPolish_MergeParallelNoMutPathAndRearrangeTopology========
 		polishments.add(new RoutinePolish_MergeParallelNoMutPathAndRearrangeTopology());
-
-		// polishments.add(new RoutinePolish_ResolveAmbiguousNeclotide());
 	}
 
 	@Override

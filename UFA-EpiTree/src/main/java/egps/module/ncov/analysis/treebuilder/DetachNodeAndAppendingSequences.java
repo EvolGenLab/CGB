@@ -13,7 +13,6 @@ import org.apache.commons.io.FileUtils;
 
 import egps.module.evoltree.mutation.IMutation4Rec;
 import egps.module.evoltree.treelightmodel.EvolNode;
-import egps.module.ncov.analysis.polish.RoutinePolish_DeleteNodeWithMutationsGreater150;
 import egps.module.ncov.model.structure.Node4BasicNCov19;
 import egps.valuable.CGBNodeUtil;
 
@@ -122,8 +121,6 @@ public class DetachNodeAndAppendingSequences extends TreeAppenderDefaultImp {
 
 		appendingSequences(enteries);
 		logger.info("Finish appending sequences.");
-
-		new RoutinePolish_DeleteNodeWithMutationsGreater150().polish(imutableWholeRoot);
 
 		if (!strings4output.isEmpty()) {
 			strings4output.add(0, "#### Running results: " + LocalDate.now());
