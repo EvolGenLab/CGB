@@ -14,6 +14,8 @@
 # Package Files #
 *.jar
 *.war
+# Keep the packaged release WAR in version control.
+!/cgb-2.0.war
 *.nar
 *.ear
 # *.zip
