@@ -70,9 +70,9 @@ tar.exe -xf maven3.zip -C maven3 --strip-components 1
 
 ```powershell
 # 检查子项目目录，返回 True 后继续。
-Test-Path -LiteralPath "$env:CgbRoot\coronavirus.genome.browser2.0\pom.xml" -PathType Leaf
+Test-Path -LiteralPath "$env:CgbRoot\coronavirus.genome.browser2.0_desktop\pom.xml" -PathType Leaf
 # 进入子项目，记住原目录。
-Push-Location -LiteralPath "$env:CgbRoot\coronavirus.genome.browser2.0" -ErrorAction Stop
+Push-Location -LiteralPath "$env:CgbRoot\coronavirus.genome.browser2.0_desktop" -ErrorAction Stop
 # 有项目 JDK 时让 Maven 使用它，否则沿用本机配置。
 if (Test-Path -LiteralPath "$env:CgbRoot\jdk8\bin\javac.exe") { $env:JAVA_HOME = "$env:CgbRoot\jdk8" }
 # 有项目 Maven 时使用它，否则调用本机的 mvn。
@@ -92,7 +92,7 @@ Pop-Location
 
 ```powershell
 # 进入项目目录，确保程序能找到配置文件。
-Set-Location -LiteralPath "$env:CgbRoot\coronavirus.genome.browser2.0" -ErrorAction Stop
+Set-Location -LiteralPath "$env:CgbRoot\coronavirus.genome.browser2.0_desktop" -ErrorAction Stop
 # 读取本项目的依赖路径。
 $deps = (Get-Content .\target\classpath.txt -Raw -ErrorAction Stop).Trim()
 # 有项目 JDK 时优先使用，否则沿用本机的 JAVA_HOME。
@@ -203,7 +203,7 @@ mvn -version
 首次运行、更新代码、移动仓库或更换系统后执行。看到 `BUILD SUCCESS` 后再启动。
 
 ```bash
-cd "$CgbRoot/coronavirus.genome.browser2.0" &&
+cd "$CgbRoot/coronavirus.genome.browser2.0_desktop" &&
 mvn clean package dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
 ```
 
@@ -212,7 +212,7 @@ mvn clean package dependency:build-classpath -Dmdep.outputFile=target/classpath.
 下次打开终端，若未保存路径，先设置 `CgbRoot`。代码和路径未变时，执行第 3 步后可直接启动。
 
 ```bash
-cd "$CgbRoot/coronavirus.genome.browser2.0" &&
+cd "$CgbRoot/coronavirus.genome.browser2.0_desktop" &&
 deps=$(cat target/classpath.txt) &&
 java -Xmx16g -cp "target/classes:target/cgb2.0.jar:$deps" genBrowser2.gui.main.GenBrowser2MainFrame
 ```
