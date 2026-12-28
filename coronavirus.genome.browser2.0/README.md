@@ -1,180 +1,180 @@
-# CGB 2.0 快速运行指南
+# CGB 2.0 Quick Start
 
-**简体中文** | [English](./README.en.md)
+[简体中文](./README.zh.md) | **English**
 
-按系统选择 [Windows](#windows) 或 [Linux 和 macOS](#linux-和-macos)。两个项目共用同一份 CGB 仓库和开发工具，分别构建和启动。
+Choose your platform: [Windows](#windows) or [Linux and macOS](#linux-and-macos). CGB 2.0 and UFA-EpiTree share the same repository and development tools, but you build and run them separately.
 
-CGB 2.0 直接使用随仓库提供的 `vendor/maven/cgb/ufa-epitree/1.0.0/ufa-epitree.jar`，无需先构建 UFA-EpiTree。`.m2repo/cgb/ufa-epitree/1.0.0/` 中保留同名副本。
+You do **not** need to build UFA-EpiTree first. CGB 2.0 uses the bundled `vendor/maven/cgb/ufa-epitree/1.0.0/ufa-epitree.jar` directly. The repository also includes a copy with the same name in `.m2repo/cgb/ufa-epitree/1.0.0/`.
 
 ## Windows
 
-[English · Windows](./README.en.md#windows)
+[简体中文 · Windows](./README.zh.md#windows)
 
-### 设置仓库根目录
+### Set the repository root
 
-在 Windows 11 x64 的 PowerShell 中执行。只需修改下方的示例路径，指向包含两个子项目的 CGB 根目录。
+Run the following commands in PowerShell on Windows 11 x64. Replace the example path with the CGB repository root, the directory that contains both projects.
 
 ```powershell
 $env:CgbRoot = 'C:\Test\CGB'
 ```
 
-**永久保存（可选）**　在同一窗口执行下面一行，将路径保存为当前用户的环境变量。两个项目只需保存一次。
+**Optional: save the path for future sessions.** Run the following command in the same window. You only need to do this once for both projects.
 
 ```powershell
 [Environment]::SetEnvironmentVariable('CgbRoot', $env:CgbRoot, 'User')
 ```
 
-新开 PowerShell 后，输入 `$env:CgbRoot` 查看路径。若仍为空，完全退出终端再打开。换目录时请参阅[修改或删除永久路径](#修改或删除永久路径)。
+Open a new PowerShell window and enter `$env:CgbRoot` to check the saved value. If it is empty, quit the terminal application completely and reopen it. If you move the repository, see [Change or remove the saved path](#change-or-remove-the-saved-path).
 
-### 1. 获取代码
+### 1. Get the source code
 
-已安装 Git 时，按需选择一条命令。已解压源码的用户可直接进入第 2 步。
+If you have Git installed, choose **one** of the following commands. If you already extracted the source archive, skip to step 2.
 
 ```powershell
-# 首次下载到指定目录。
+# Clone the repository for the first time.
 git clone https://github.com/EvolGenLab/CGB.git "$env:CgbRoot"
 ```
 
 ```powershell
-# 已有仓库时，更新当前分支。
+# Update the current branch of an existing checkout.
 git -C "$env:CgbRoot" pull --ff-only
 ```
 
-### 2. 准备 JDK 8 和 Maven（按需下载）
+### 2. Install JDK 8 and Maven if needed
 
-已有 JDK 8 和 Maven 3.9+ 时直接跳到第 3 步。只缺一项就只执行对应代码块。
+If you already have JDK 8 and Maven 3.9 or later, skip to step 3. Otherwise, run only the block for each tool you need.
 
 ```powershell
-# 进入仓库根目录。
+# Go to the repository root.
 Set-Location -LiteralPath $env:CgbRoot -ErrorAction Stop
-# 从 BellSoft 下载带 JavaFX 的 JDK 8 Full（构建需要 javac，只有 JRE 时也要下载）。
+# Download BellSoft Liberica JDK 8 Full with JavaFX. A JRE alone does not include javac.
 curl.exe -fL https://download.bell-sw.com/java/8u514+5/bellsoft-jdk8u514+5-windows-amd64-full.zip -o jdk8.zip
-# 创建目录并将 JDK 解压到 jdk8。
+# Extract the JDK into jdk8.
 New-Item -ItemType Directory -Path jdk8
 tar.exe -xf jdk8.zip -C jdk8 --strip-components 1
 ```
 
 ```powershell
-# 进入仓库根目录。
+# Go to the repository root.
 Set-Location -LiteralPath $env:CgbRoot -ErrorAction Stop
-# 从 Apache 下载 Maven 3.10.3。
+# Download Apache Maven 3.10.3.
 curl.exe -fL https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.zip -o maven3.zip
-# 创建目录并将 Maven 解压到 maven3。
+# Extract Maven into maven3.
 New-Item -ItemType Directory -Path maven3
 tar.exe -xf maven3.zip -C maven3 --strip-components 1
 ```
 
-### 3. 构建 CGB 2.0
+### 3. Build CGB 2.0
 
-首次运行、更新代码或移动仓库后执行。若版本不符或命令找不到，回到第 2 步补齐对应工具。看到 `BUILD SUCCESS` 再启动。
+Build before the first launch, after updating the code, or after moving the repository. If a command is missing or a version is incorrect, return to step 2. Wait for `BUILD SUCCESS` before launching the application.
 
 ```powershell
-# 检查子项目目录，返回 True 后继续。
+# Confirm that this returns True before continuing.
 Test-Path -LiteralPath "$env:CgbRoot\coronavirus.genome.browser2.0\pom.xml" -PathType Leaf
-# 进入子项目，记住原目录。
+# Enter the project directory and remember the previous location.
 Push-Location -LiteralPath "$env:CgbRoot\coronavirus.genome.browser2.0" -ErrorAction Stop
-# 有项目 JDK 时让 Maven 使用它，否则沿用本机配置。
+# Prefer the repository's JDK if present. Otherwise, use the system configuration.
 if (Test-Path -LiteralPath "$env:CgbRoot\jdk8\bin\javac.exe") { $env:JAVA_HOME = "$env:CgbRoot\jdk8" }
-# 有项目 Maven 时使用它，否则调用本机的 mvn。
+# Prefer the repository's Maven installation if present.
 $mvn = "$env:CgbRoot\maven3\bin\mvn.cmd"
 if (-not (Test-Path -LiteralPath $mvn)) { $mvn = 'mvn' }
-# 确认 Maven 显示的 Java version 为 1.8。
+# Check that Maven reports Java version 1.8.
 & $mvn -version
-# 打包项目并生成依赖清单。
+# Package the application and write the dependency classpath.
 & $mvn clean package dependency:build-classpath "-Dmdep.outputFile=target/classpath.txt"
-# 返回构建前所在的目录。
+# Return to the previous directory.
 Pop-Location
 ```
 
-### 4. 启动 CGB 2.0
+### 4. Start CGB 2.0
 
-构建成功后，已永久保存路径的用户下次可直接执行本节。若未保存，先在新窗口设置 `$env:CgbRoot`。
+After a successful build, you can start here in future sessions. If you did not save the repository path, set `$env:CgbRoot` first.
 
 ```powershell
-# 进入项目目录，确保程序能找到配置文件。
+# Run from the project directory so the application can find its configuration files.
 Set-Location -LiteralPath "$env:CgbRoot\coronavirus.genome.browser2.0" -ErrorAction Stop
-# 读取本项目的依赖路径。
+# Read the dependency classpath generated by Maven.
 $deps = (Get-Content .\target\classpath.txt -Raw -ErrorAction Stop).Trim()
-# 有项目 JDK 时优先使用，否则沿用本机的 JAVA_HOME。
+# Use the repository's JDK if available, or keep the current JAVA_HOME.
 if (Test-Path -LiteralPath "$env:CgbRoot\jdk8\bin\java.exe") { $env:JAVA_HOME = "$env:CgbRoot\jdk8" }
-# 将有效的 JAVA_HOME 加到当前窗口的 PATH 前面。
+# Put the selected Java installation first on PATH for this session.
 if ($env:JAVA_HOME -and (Test-Path -LiteralPath "$env:JAVA_HOME\bin\java.exe")) { $env:Path = "$env:JAVA_HOME\bin;$env:Path" }
-# 启动程序，最大堆内存为 16 GB。
+# Start the application with a maximum heap size of 16 GB.
 java -Xmx16g -cp "target\classes;target\cgb2.0.jar;$deps" genBrowser2.gui.main.GenBrowser2MainFrame
 ```
 
-弹出文件选择框后，选择本机的数据包。主窗口显示数据即启动成功。
+Select a local data archive in the file chooser. When the main window displays the data, the application is ready.
 
-### 修改或删除永久路径
+### Change or remove the saved path
 
-**修改**　移动仓库后，在新的 CGB 根目录打开 PowerShell，执行以下两行。然后重新执行第 3 步，更新依赖清单中的路径。
+**Change the path.** After moving the repository, open PowerShell in the new CGB root and run these commands. Repeat step 3 to regenerate the dependency classpath.
 
 ```powershell
 $env:CgbRoot = (Get-Location).Path
 [Environment]::SetEnvironmentVariable('CgbRoot', $env:CgbRoot, 'User')
 ```
 
-**删除**　第一行删除当前用户保存的路径，第二行清除当前窗口的变量。项目文件会保留。
+**Remove the path.** The first command removes the saved user variable. The second clears it from the current session. Neither command deletes any project files.
 
 ```powershell
 [Environment]::SetEnvironmentVariable('CgbRoot', [NullString]::Value, 'User')
 Remove-Item Env:CgbRoot -ErrorAction SilentlyContinue
 ```
 
-其他已打开的终端请关闭后重新打开。
+Close and reopen any other terminal windows that were already open.
 
-## Linux 和 macOS
+## Linux and macOS
 
-[English · Linux and macOS](./README.en.md#linux-and-macos)
+[简体中文 · Linux 和 macOS](./README.zh.md#linux-和-macos)
 
-以下命令适用于 Linux 桌面和 macOS 的 Bash 或 Zsh 终端。请先准备 Git、curl 和 tar。
+Use Bash or Zsh on a Linux desktop or macOS. Make sure Git, curl, and tar are installed.
 
-### 设置仓库根目录
+### Set the repository root
 
-只改下面一行，填入仓库根目录。后续命令在同一终端执行。
+Replace the example path with the CGB repository root. Run the remaining commands in the same terminal session.
 
 ```bash
 export CgbRoot="$HOME/CGB"
 ```
 
-**永久保存（可选）**　把上面的 `export` 行加入终端配置文件，保存后重新打开终端。Bash 通常用 `$HOME/.bashrc`，Zsh 通常用 `$HOME/.zshrc`。
+**Optional: save the path for future sessions.** Add the `export` line to your shell configuration file, usually `$HOME/.bashrc` for Bash or `$HOME/.zshrc` for Zsh. Save the file and reopen your terminal.
 
-**修改或删除**　移动仓库后，修改配置文件中的路径，重开终端后执行第 3、4 步。要删除设置，移除该行并在当前终端执行 `unset CgbRoot`。
+**Change or remove the path.** If you move the repository, update the path in your shell configuration, reopen the terminal, and repeat steps 3 and 4. To remove the setting, delete the line and run `unset CgbRoot` in the current session.
 
-### 1. 获取代码
+### 1. Get the source code
 
-首次下载执行下面一条。已解压源码的用户可直接进入第 2 步。
+For a new checkout, run the following command. If you already extracted the source archive, skip to step 2.
 
 ```bash
 git clone https://github.com/EvolGenLab/CGB.git "$CgbRoot"
 ```
 
-已有 Git 仓库时，改用下面一条更新当前分支。
+If you already have a Git checkout, update the current branch instead:
 
 ```bash
 git -C "$CgbRoot" pull --ff-only
 ```
 
-### 2. 准备 JDK 8 和 Maven（按需下载）
+### 2. Install JDK 8 and Maven if needed
 
-已有 JDK 8 和 Maven 3.9+ 时跳到第 3 步。两个项目共用以下工具，每项只需下载一次。
+If you already have JDK 8 and Maven 3.9 or later, skip to step 3. Both projects share these tools, so download each tool only once.
 
-**下载 JDK 8**　下载带 JavaFX 的 [BellSoft Liberica JDK 8 Full](https://bell-sw.com/pages/downloads/)（Linux x64、macOS x64/Apple Silicon），解压到仓库的 `jdk8` 目录。Linux ARM64 没有 Full 构建，请手动安装其他带 JavaFX 的 JDK 8。
+**JDK 8.** These commands download [BellSoft Liberica JDK 8 Full](https://bell-sw.com/pages/downloads/) with JavaFX for Linux x64, Intel Macs, or Apple silicon Macs and extract it into `jdk8` in the repository root. For Linux ARM64, install a different JDK 8 distribution with JavaFX manually.
 
 ```bash
 case "$(uname -s)-$(uname -m)" in
   Linux-x86_64) jdk=linux-amd64-full ;;
   Darwin-x86_64) jdk=macos-amd64-full ;;
   Darwin-arm64) jdk=macos-aarch64-full ;;
-  Linux-aarch64|Linux-arm64) jdk='' && echo 'Linux ARM64 请手动安装其他带 JavaFX 的 JDK 8' ;;
-  *) jdk='' && echo '请手动下载适合本机的带 JavaFX 的 JDK 8' ;;
+  Linux-aarch64|Linux-arm64) jdk='' && echo 'On Linux ARM64, install another JDK 8 distribution with JavaFX manually.' ;;
+  *) jdk='' && echo 'Install a JDK 8 distribution with JavaFX for your platform manually.' ;;
 esac
 cd "$CgbRoot" && [ -n "$jdk" ] &&
 curl -fL "https://download.bell-sw.com/java/8u514+5/bellsoft-jdk8u514+5-${jdk}.tar.gz" -o jdk8.tar.gz &&
 mkdir jdk8 && tar -xzf jdk8.tar.gz -C jdk8 --strip-components=1
 ```
 
-**下载 Maven**　将 [Apache Maven 3.10.3](https://maven.apache.org/download.cgi) 解压到仓库的 `maven3` 目录。
+**Maven.** Download [Apache Maven 3.10.3](https://maven.apache.org/download.cgi) and extract it into `maven3` in the repository root.
 
 ```bash
 cd "$CgbRoot" &&
@@ -182,9 +182,9 @@ curl -fL https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-ma
 mkdir maven3 && tar -xzf maven3.tar.gz -C maven3 --strip-components=1
 ```
 
-### 3. 在当前终端启用工具
+### 3. Set up the current terminal session
 
-优先使用仓库中的工具，未下载的工具沿用系统配置。确认 `javac` 和 Maven 的 `Java version` 均为 `1.8`。
+These commands prefer tools in the repository and otherwise use your system configuration. Check that both `javac` and Maven's `Java version` report `1.8`.
 
 ```bash
 if [ -x "$CgbRoot/jdk8/Contents/Home/bin/javac" ]; then
@@ -198,18 +198,18 @@ javac -version
 mvn -version
 ```
 
-### 4. 构建 CGB 2.0
+### 4. Build CGB 2.0
 
-首次运行、更新代码、移动仓库或更换系统后执行。看到 `BUILD SUCCESS` 后再启动。
+Build before the first launch, after updating the code, after moving the repository, or when switching operating systems. Wait for `BUILD SUCCESS` before continuing.
 
 ```bash
 cd "$CgbRoot/coronavirus.genome.browser2.0" &&
 mvn clean package dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
 ```
 
-### 5. 启动 CGB 2.0
+### 5. Start CGB 2.0
 
-下次打开终端，若未保存路径，先设置 `CgbRoot`。代码和路径未变时，执行第 3 步后可直接启动。
+In a new terminal, set `CgbRoot` if you did not save it. If neither the code nor the path has changed, run step 3 and then start the application:
 
 ```bash
 cd "$CgbRoot/coronavirus.genome.browser2.0" &&
@@ -217,4 +217,4 @@ deps=$(cat target/classpath.txt) &&
 java -Xmx16g -cp "target/classes:target/cgb2.0.jar:$deps" genBrowser2.gui.main.GenBrowser2MainFrame
 ```
 
-在图形界面中选择本机的数据包，主窗口显示数据即启动成功。
+Select a local data archive in the file chooser. When the main window displays the data, the application is ready.
