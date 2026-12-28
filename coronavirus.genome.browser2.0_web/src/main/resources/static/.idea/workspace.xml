@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="60a80570-e803-4220-b630-0efcce87345c" name="Changes" comment="web版 第4批问题完成">
+      <change beforePath="$PROJECT_DIR$/../../../../scripts/cgb_i18n.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../scripts/cgb_i18n.xlsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../scripts/i18n_excel_helper.py" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../scripts/i18n_excel_helper.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/js/data-manager.js" beforeDir="false" afterPath="$PROJECT_DIR$/assets/js/data-manager.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/js/genome-browser.js" beforeDir="false" afterPath="$PROJECT_DIR$/assets/js/genome-browser.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../../../.." />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectId" id="2OlQ5W06cjfLPpJry3uoFEjeM7b" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;E:/Coronavirus-genome-browser/coronavirus.genome.browser.web.2.0/src/main/resources/static/assets/js/dependency&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="E:\Coronavirus-genome-browser\coronavirus.genome.browser.web.2.0\src\main\resources\static\assets\js\dependency" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\Coronavirus-genome-browser\coronavirus.genome.browser.web.2.0\src\main\resources\static\assets\bootstrap" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="index.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63343/static/coronavirus.genome.browser.web.2.0/src/main/resources/static/index.html" useBuiltInWebServerPort="true">
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JavaScript Debug.index.html" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="60a80570-e803-4220-b630-0efcce87345c" name="Changes" comment="" />
+      <created>1682132506706</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1682132506706</updated>
+      <workItem from="1682132507620" duration="6999000" />
+      <workItem from="1682428937475" duration="6611000" />
+      <workItem from="1682689259348" duration="8675000" />
+      <workItem from="1684547069604" duration="8316000" />
+      <workItem from="1685145440425" duration="33647000" />
+      <workItem from="1685783345170" duration="15305000" />
+      <workItem from="1685968867313" duration="752000" />
+      <workItem from="1686396043907" duration="15856000" />
+    </task>
+    <task id="LOCAL-00001" summary="修改 ignore 规则，补充被忽略的 bootstrap 文件，和 mock data 文件">
+      <created>1682134914152</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1682134914152</updated>
+    </task>
+    <task id="LOCAL-00002" summary="fix bug 2.1">
+      <created>1682174971568</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1682174971568</updated>
+    </task>
+    <task id="LOCAL-00003" summary="fix web 2.2-2.7">
+      <created>1682435495942</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1682435495942</updated>
+    </task>
+    <task id="LOCAL-00004" summary="fix web 2.2-2.7">
+      <created>1684547150951</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1684547150951</updated>
+    </task>
+    <task id="LOCAL-00005" summary="web版新增冷链检测功能">
+      <created>1684567538502</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1684567538502</updated>
+    </task>
+    <task id="LOCAL-00006" summary="web版新增冷链检测功能">
+      <created>1684567593506</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1684567593506</updated>
+    </task>
+    <task id="LOCAL-00007" summary="web版修复 gap 问题">
+      <created>1685194142299</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1685194142299</updated>
+    </task>
+    <task id="LOCAL-00008" summary="web版 修改第三批问题的大部分">
+      <created>1685288880783</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1685288880783</updated>
+    </task>
+    <task id="LOCAL-00009" summary="web版 第三批问题完成">
+      <created>1685369586950</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1685369586950</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="修改 ignore 规则，补充被忽略的 bootstrap 文件，和 mock data 文件" />
+    <MESSAGE value="fix bug 2.1" />
+    <MESSAGE value="fix web 2.2-2.7" />
+    <MESSAGE value="web版新增冷链检测功能" />
+    <MESSAGE value="web版修复 gap 问题" />
+    <MESSAGE value="web版 修改第三批问题的大部分" />
+    <MESSAGE value="web版 第三批问题完成" />
+    <option name="LAST_COMMIT_MESSAGE" value="web版 第三批问题完成" />
+  </component>
+</project>

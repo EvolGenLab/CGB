@@ -1,0 +1,98 @@
+input:focus::-webkit-input-placeholder {
+    color: transparent;
+}
+
+.alert-container-warp {
+    display: flex;
+    align-items: end;
+    justify-content: end;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1040;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    outline: 0;
+    padding: 20px;
+    pointer-events: none;
+}
+
+.alert-container-warp .alert {
+    max-width: 680px;
+    min-width: 380px;
+    height: fit-content;
+    pointer-events: all;
+}
+
+.current_state_input {
+    resize: none !important;
+}
+
+#search_btn {
+    margin-left: 3px !important;
+    margin-right: -3px !important;
+}
+
+.disabled-textarea {
+    font-size: revert;
+    color: #757575;
+}
+
+html:not(.ie9) .tooltip-loader__spinner {
+    background: url(../images/logo-vrius-40x40.png) no-repeat;
+    box-sizing: border-box;
+    height: 40px;
+    width: 40px;
+    display: inline-block;
+    border-radius: 50%;
+    animation: rotate 2s infinite linear;
+    vertical-align: middle;
+}
+
+.ie9 .tooltip-loader__spinner {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.ie9 .tooltip-loader__spinner:before {
+    content: "Meta is loading...";
+}
+
+.more-information-value {
+    word-break: break-all;
+}
+
+.cs-un-support {
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    background-color: yellow;
+    margin-top: 6px;
+    border-radius: 4px;
+}
+
+.hh {
+    animation: breath .4s linear 0s infinite alternate;
+}
+
+.hh-s {
+    opacity: .85;
+    r: 7;
+}
+
+@keyframes breath {
+    0% {
+        opacity: 1;
+        stroke: #aaaaaa;
+        stroke-width: 0.1;
+        r: 3.5;
+    }
+    100% {
+        opacity: .9;
+        stroke: black;
+        stroke-width: 1;
+        r: 7;
+    }
+}

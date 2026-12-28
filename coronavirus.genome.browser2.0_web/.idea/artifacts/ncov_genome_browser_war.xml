@@ -1,0 +1,14 @@
+<component name="ArtifactManager">
+  <artifact type="war" name="ncov-genome-browser:war">
+    <output-path>$PROJECT_DIR$/target</output-path>
+    <properties id="maven-jee-properties">
+      <options>
+        <module>ncov-genome-browser</module>
+        <packaging>war</packaging>
+      </options>
+    </properties>
+    <root id="archive" name="GenBrowser.war">
+      <element id="artifact" artifact-name="ncov-genome-browser:war exploded" />
+    </root>
+  </artifact>
+</component>

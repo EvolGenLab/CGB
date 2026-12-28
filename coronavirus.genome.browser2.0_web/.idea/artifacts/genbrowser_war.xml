@@ -1,0 +1,14 @@
+<component name="ArtifactManager">
+  <artifact type="war" name="genbrowser:war">
+    <output-path>$PROJECT_DIR$/target</output-path>
+    <properties id="maven-jee-properties">
+      <options>
+        <module>genbrowser</module>
+        <packaging>war</packaging>
+      </options>
+    </properties>
+    <root id="archive" name="cgb-2.0-20230328030047.war">
+      <element id="artifact" artifact-name="genbrowser:war exploded" />
+    </root>
+  </artifact>
+</component>

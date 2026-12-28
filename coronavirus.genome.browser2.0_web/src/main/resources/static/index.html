@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+    <meta http-equiv="Cache" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Expires" content="0"/>
+    <title data-lang="app_name">Loading...</title>
+    <link rel="icon" href="assets/images/favicon.png"/>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="assets/css/bootstrap-colorpicker.min.css"/>
+    <link rel="stylesheet" href="assets/css/dateSlider.css"/>
+    <link rel="stylesheet" href="assets/css/style.css"/>
+    <link rel="stylesheet" href="assets/css/new_style.css"/>
+    <link rel="stylesheet" href="assets/css/mytree.css"/>
+    <link rel="stylesheet" href="assets/css/jquery.contextMenu.min.css"/>
+</head>
+
+<body>
+<div class="alert-update" style="display: none">
+    <div class="alert alert-light alert-dismissible fade show" role="alert">
+        <h4 data-lang="version_ava" class="alert-heading">
+            Version <span id="release-version-num">-</span> release is available
+            for download!
+        </h4>
+        <p id="update-msg">-</p>
+        <a href="http://www.egps-software.net/" data-lang="update">UPDATE</a>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+</div>
+
+<!--progress dialog-->
+<div id="progress-dialog" style="
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.25);
+      ">
+    <i class="fa fa-spinner fa-pulse text-light" style="
+          font-size: 36px;
+          width: 36px;
+          height: 36px;
+          text-align: center;
+          line-height: 36px;
+        "></i>
+</div>
+
+<!-- Start page loader -->
+<div id="page-loader">
+    <div class="d-flex flex-column m-auto">
+        <div class="d-flex flex-column m-auto" style="width: 300px">
+            <div class="d-flex justify-content-between">
+                <!--                <div class="page-loader__spinner"></div>-->
+                <!--                <img src="assets/images/logo-text.png" alt=""/>-->
+                <img src="assets/images/logo_v2/logo_f_s3.png" alt="" class="w-100"/>
+            </div>
+            <div class="flex mt-3">
+                <div class="progress" style="height: 6px">
+                    <div id="loadingProgress" class="progress-bar progress-bar-striped progress-bar-animated"
+                         role="progressbar" style="width: 30%;animation-duration: 0.28s !important;" aria-valuenow="30"
+                         aria-valuemin="0"
+                         aria-valuemax="100"></div>
+                </div>
+            </div>
+        </div>
+        <div id="data-version-update-tip" class="mt-4 alert alert-warning alert-dismissible fade show" role="alert"
+             style="display: none">
+            <strong data-lang="need_new">The current version of the data has been updated and needs to be
+                opened with the new version of the program!</strong>
+            <div class="text-center" data-lang="version_info">
+                current version: <strong id="data-version-current">-</strong>,
+                support version: <strong id="data-version-support">-</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex">
+    <div class="page-left">
+        <div class="page-logo">
+            <a href="javascript:void(0);"><img src="assets/images/logo_v2/logo_f_s3.png" alt="" class="w-100"/></a>
+        </div>
+        <div class="setting-content">
+
+            <a href="#coll-4" data-toggle="collapse" class="form-title"><span data-lang="data_op">Data
+                        operation</span><i class="fa fa-chevron-up"></i></a>
+            <div class="collapse show" id="coll-4">
+                <div class="form-content">
+                    <div class="data_btn">
+                        <div class="show">
+                            <button type="button" id="do-showAllSamples"
+                                    data-lang="restore_all_p"
+                                    class="btn btn-outline-secondary btn-sm w-100 m-1">
+                                Restore all parameters
+                            </button>
+                        </div>
+                        <div class="set">
+                            <button type="button" id="open-dialog-uo"
+                                    class="btn btn-outline-secondary btn-sm w-100 m-1"
+                                    data-lang="set_p_by_txt"
+                                    data-toggle="modal">
+                                Set all parameters by text
+                            </button>
+                        </div>
+                    </div>
+                    <a href="#coll-4-1" data-toggle="collapse" class="form-title bg-light"><span
+                            data-lang="mark_filter">Mark
+                                and filter</span><i class="fa fa-chevron-up"></i></a>
+                    <div class="collapse show" id="coll-4-1" style="word-break: keep-all">
+                        <div class="form-content" style="padding: 10px 0;">
+
+                            <div class="col-12 d-flex p-0">
+                                <h6 class="text-muted font-weight-normal w-100 m-1">
+                                    <span data-lang="search_node">Search virus/mutation/node</span>
+                                </h6>
+                                <button type="button" id="svm-clear-param"
+                                        data-title-lang="_title_search_cls_btn"
+                                        data-lang="clear"
+                                        class="btn btn-outline-secondary btn-sm m-1">Clear
+                                </button>
+                            </div>
+
+                            <div class="col-12 d-flex align-items-center p-0">
+                                <input id="search-val" placeholder="A23403G+C3037T;EPI_ISL_596489;CGB1234" type="text"
+                                       class="form-control form-control-sm"/>
+                                <button type="button" id="search-btn"
+                                        data-title-lang="_title_search_btn"
+                                        class="btn btn-outline-secondary btn-sm m-1" style="width: 56px;">
+                                    <i class="fa fa-search"></i></button>
+                            </div>
+
+                            <div class="col-12 d-flex p-0">
+                                <button type="button" id="svm-unselect"
+                                        data-title-lang="_title_unselect"
+                                        data-lang="unselect"
+                                        class="btn btn-outline-secondary btn-sm m-1">Unselect
+                                </button>
+                                <button type="button" id="svm-keep-marked-nodes"
+                                        data-lang="keep_marked"
+                                        data-title-lang="_title_keep_marked"
+                                        class="btn btn-outline-secondary btn-sm w-100 m-1">Keep marked nodes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#coll-4-2" data-toggle="collapse" class="form-title bg-light"><span
+                            data-lang="sample_sele">Sample selection</span><i class="fa fa-chevron-up"></i></a>
+                    <div class="collapse show" id="coll-4-2">
+                        <div class="form-content">
+                            <div class="row row-xs align-items-center">
+                                <div class="col-12" data-lang="countries_regions_filter">
+                                    Countries & regions filter
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <a href="javascript:void(0);" class="btn btn-outline-secondary btn-sm"
+                                       data-title-lang="_title_choose_region"
+                                       data-toggle="modal" data-target=".country-regions"
+                                       data-lang="choose">Choose</a>
+                                </div>
+                                <div class="col-6 text-right">
+                                    <a href="javascript:void(0);" id="df-rc-clear"
+                                       data-title-lang="_title_clear_region_filter"
+                                       class="btn btn-outline-secondary btn-sm"
+                                       data-lang="clear">Clear</a>
+                                </div>
+                            </div>
+                            <hr class="my-2"/>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-7" data-lang="gender_filter">Gender filter</div>
+                                <div class="col-5 text-right">
+                                    <a href="javascript:void(0);" id="df-g-clear"
+                                       data-title-lang="_title_clear_gender_filter"
+                                       class="btn btn-outline-secondary btn-sm" data-lang="clear">Clear</a>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <div class="custom-control custom-checkbox custom-control-inline mr-2">
+                                        <input type="checkbox" class="custom-control-input df-g" id="df-g-m"
+                                               value="M" checked/>
+                                        <label class="custom-control-label" for="df-g-m"
+                                               data-lang="male">Male</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox custom-control-inline mr-2">
+                                        <input type="checkbox" class="custom-control-input df-g" id="df-g-f"
+                                               value="F" checked/>
+                                        <label class="custom-control-label" for="df-g-f"
+                                               data-lang="female">Female</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox custom-control-inline mr-0">
+                                        <input type="checkbox" class="custom-control-input df-g" id="df-g-u"
+                                               value="-" checked/>
+                                        <label class="custom-control-label" for="df-g-u"
+                                               data-lang="unknown">Unknown</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="my-2"/>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-7" data-lang="age_filter">Age filter</div>
+                                <div class="col-5 text-right">
+                                    <a href="javascript:void(0);" id="df-pa-clear"
+                                       data-title-lang="_title_clear_age_filter"
+                                       class="btn btn-outline-secondary btn-sm" data-lang="clear">Clear</a>
+                                </div>
+                                <!-- <div class="col-12 px-2" data-lang="age_range">Age Range</div> -->
+                                <div class="col-12 px-2">
+                                    <div class="d-flex align-items-center justify-content-center mt-3">
+                                        <!-- <input id="ex2" type="text" class="span2" value="" data-slider-min="0" data-slider-max="57" data-slider-step="1" data-slider-value="[0,57]"/> -->
+                                        <div id="df-pa-range" style="width: 250px; height: 40px; margin: auto">
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between px-3">
+                                        <span id="df-min-age-num">-</span>
+                                        <span id="df-max-age-num">-</span>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-12 px-2">
+                                                                                    <div class="custom-control custom-checkbox custom-control-inline">
+                                                                                        <input type="checkbox" id="r-fdftmaf" class="custom-control-input"
+                                                                                            value="Unknown age" checked />
+                                                                                        <label class="custom-control-label" for="r-fdftmaf" data-lang="unkn_age">Unknown
+                                                                                            age</label>
+                                                                                    </div>
+                                                                                </div> -->
+                            </div>
+                            <hr class="my-2"/>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-7" data-lang="date_filter">
+                                    Date filter
+                                </div>
+                                <div class="col-5 text-right">
+                                    <a href="javascript:void(0);" id="df-dr-clear"
+                                       data-title-lang="_title_clear_date_filter"
+                                       class="btn btn-outline-secondary btn-sm" data-lang="clear">Clear</a>
+                                </div>
+                                <!-- <div class="col-12 px-2" data-lang="date_range">Date Range</div> -->
+                                <div class="col-12 px-2">
+                                    <div class="d-flex align-items-center justify-content-center mt-3">
+                                        <!-- <input id="ex3" type="text" class="span2" value="" data-slider-min="2019" data-slider-max="2022" data-slider-step="1" data-slider-value="[2019,2022]"/> -->
+                                        <div class="dateSlider" id="df-dr-range"
+                                             style="width: 250px; height: 40px; margin: auto"></div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between px-3">
+                                        <span id="df-dr-min-num">-</span>
+                                        <span id="df-dr-max-num">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#coll-4-3" data-toggle="collapse" class="form-title bg-light"><span
+                            data-lang="branch_length">Branch length</span><i class="fa fa-chevron-up"></i></a>
+                    <div class="collapse show" id="coll-4-3">
+                        <div class="form-content">
+                            <div class="row row-xs">
+                                <div class="col-12">
+                                    <div class="custom-control custom-radio ">
+                                        <input type="radio" id="branch1" name="branch-length"
+                                               value="0" class="custom-control-input" checked/>
+                                        <label class="custom-control-label" for="branch1"
+                                               data-lang="time">Time</label>
+                                    </div>
+                                    <div class="custom-control custom-radio ">
+                                        <input type="radio" id="branch2" name="branch-length"
+                                               value="2" class="custom-control-input"/>
+                                        <label class="custom-control-label" for="branch2"
+                                               data-lang="divergence">Divergence</label>
+                                    </div>
+                                    <div class="custom-control custom-radio">
+                                        <input type="radio" id="branch3" name="branch-length"
+                                               value="1" class="custom-control-input"/>
+                                        <label class="custom-control-label" for="branch3"
+                                               data-lang="mutation">Mutation</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#coll-4-4" data-toggle="collapse" class="form-title bg-light"><span
+                            data-lang="current_state">Current state</span><i class="fa fa-chevron-up"></i></a>
+                    <div class="collapse show" id="coll-4-4">
+                        <div class="form-content">
+                            <h6 class="text-muted font-weight-normal">
+                                <div data-lang="nodes_sele_by_mou">Nodes selected by mouse click</div>
+                            </h6>
+                            <textarea readonly name="" id="cs-selectedNodes" cols="" rows="5"
+                                      class="current_state_input w-100 disabled-textarea" placeholder="$selfSelectedNodes
+                                $descendantSelectedNodes"></textarea>
+                            <h6 class="text-muted font-weight-normal">
+                                <div data-lang="search_cri_cu_tree">Search criteria current tree</div>
+                            </h6>
+                            <textarea readonly name="" id="cs-searchCriteria" cols="" rows="5"
+                                      class="current_state_input w-100 disabled-textarea"
+                                      placeholder="$searchTerms isFiltered"></textarea>
+                            <h6 class="text-muted font-weight-normal">
+                                <div data-lang="coll_nodes">Collapsed nodes</div>
+                            </h6>
+                            <textarea readonly name="" id="cs-collapsedNodes" cols="" rows="5"
+                                      class="current_state_input w-100 disabled-textarea"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#coll-1" data-toggle="collapse" class="form-title">
+                <span data-lang="tree_ope">Tree operation</span>
+                <i class="fa fa-chevron-up"></i>
+            </a>
+            <div class="collapse show" id="coll-1">
+                <div class="form-content">
+                    <div class="row row-xs">
+                        <!--                        <div title='Search for any content, including name, mutation, accession, and even you can enter a regular expression, such as "E.*2020", try it'-->
+                        <!--                             data-html="true" data-toggle="tooltip" class="col-1 justify-content-center">-->
+                        <!--                            <i class="fa fa-question-circle-o" aria-hidden="true"></i>-->
+                        <!--                        </div>-->
+                        <!--                        <div class="col-8">-->
+                        <!--                            <select id="search-by" class="custom-select custom-select-sm">-->
+                        <!--                                <option value="name">Name</option>-->
+                        <!--                                <option value="mutation">Mutation</option>-->
+                        <!--                            </select>-->
+                        <!--                        </div>-->
+
+                        <!-- <div class="col-10" title="Search" data-lang="t_search">
+                            <a id="search-btn" href="javascript:void(0)"
+                                class="btn btn-outline-secondary btn-block btn-sm">
+                                <i class="fa fa-search" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="col-2" title="Clear search" data-lang="t_clear_s">
+                            <a id="clear-search" href="javascript:void(0)"
+                                class="btn btn-outline-secondary btn-block btn-sm">
+                                <i class="fa fa-refresh" aria-hidden="true"></i>
+                            </a>
+                        </div> -->
+                    </div>
+                    <h6 class="text-muted font-weight-normal" data-lang="graphic_effects">
+                        Graphic effects:
+                    </h6>
+                    <div class="row row-xs">
+                        <div class="col-4" title="Recolor" data-lang="t_recolor">
+                            <a id="recolor-btn" href="javascript:void(0)"
+                               class="btn btn-outline-secondary btn-block btn-sm">
+                                <i class="fa fa-tint" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="col-4" title="Plus branch size" data-lang="t_pbranch">
+                            <a id="branchSize-plus" href="javascript:void(0)"
+                               class="btn btn-outline-secondary btn-block btn-sm disabled custom-svg-btn">
+                                <!--                                <i class="fa fa-plus" aria-hidden="true"></i>-->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="17"
+                                     viewBox="0 0 400.000000 200.000000">
+                                    <g transform="translate(0.000000,200.000000)
+                                                scale(0.100000,-0.100000)" fill="#7F7F7F" stroke="none">
+                                        <path d="M3103 1879 c-48 -9 -94
+                                                    -31 -112 -53 -12 -14 -83 -16
+                                                    -637 -16 l-624
+                                                    0 0 -330 0 -330 -343 0 -344
+                                                    0 -24 26 c-56 62 -180 85
+                                                    -264 49 -195 -81 -195
+                                                    -369 0 -450 60 -26 145 -22
+                                                    209 9 l53 26 356 0 357 0 0
+                                                    -310 0 -310 624 0
+                                                    c569 0 625 -1 637 -17 42 -50
+                                                    177 -71 254 -38 195 81 195
+                                                    369 0 450 -77 33
+                                                    -212 12 -254 -38 -12 -15 -56
+                                                    -17 -467 -17 l-454 0 0 470 0
+                                                    470 454 0 c411 0
+                                                    455 -2 467 -17 25 -29 98 -55
+                                                    158 -55 140 0 243 103 243
+                                                    242 0 156 -136 268
+                                                    -289 239z"/>
+                                    </g>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="col-4" title="Minus branch size" data-lang="t_mbsize">
+                            <a id="branchSize-minus" href="javascript:void(0)"
+                               class="btn btn-outline-secondary btn-block btn-sm disabled custom-svg-btn">
+                                <!--                                <i class="fa fa-minus" aria-hidden="true"></i>-->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="17" viewBox="0 0 400.000000
+                                                200.000000">
+                                    <g transform="translate(0.000000,200.000000)
+                                                    scale(0.100000,-0.100000)" fill="#7F7F7F" stroke="none">
+                                        <path d="M3103 1879 c-23 -4
+                                                        -52 -13 -65 -20 -33 -17
+                                                        -87 -70 -104 -101 l-15
+                                                        -28 -594 0 -595 0 0 -325
+                                                        0 -325 -324 0 -324 0 -11
+                                                        29 c-17 39 -78 97 -126
+                                                        117 -50 21 -140 21 -190
+                                                        -1 -195 -81 -195 -369 0
+                                                        -450 50 -22 140 -22 190
+                                                        0
+                                                        45 18 100 67 121 108 l15
+                                                        27 324 0 325 0 0 -315 0
+                                                        -315 594 0 594 0 11 -29
+                                                        c17 -39 78 -97 126 -117
+                                                        50 -21 140 -21 190 1 195
+                                                        81 195 369 0 450 -50 22
+                                                        -140 22 -190 0 -45 -18
+                                                        -100 -67 -121 -108 l-15
+                                                        -27 -509 0 -510 0 0 555
+                                                        0
+                                                        555 509 0 509 0 11 -29
+                                                        c17 -39 78 -97 126 -117
+                                                        50 -21 140 -21 190 1 162
+                                                        67
+                                                        199 288 68 406 -57 52
+                                                        -133 73 -210 58z"/>
+                                    </g>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!--                        <div class="col-6" id="icon-jia" title="Zoom in" style="padding-top: 10px;">-->
+                        <!--                            <a id="clear-search" href="javascript:void(0)"-->
+                        <!--                               class="btn btn-outline-secondary btn-block btn-sm">-->
+                        <!--                                <i class="iconfont icon-jiahao" aria-hidden="true"></i>-->
+                        <!--                            </a>-->
+                        <!--                        </div>-->
+                        <!--                        <div class="col-6" id="icon-jian" title="Zoom out" style="padding-top: 10px;">-->
+                        <!--                            <a id="clear-search" href="javascript:void(0)"-->
+                        <!--                               class="btn btn-outline-secondary btn-block btn-sm">-->
+                        <!--                                <i class="iconfont icon-jianhao" aria-hidden="true"></i>-->
+                        <!--                            </a>-->
+                        <!--                        </div>-->
+                    </div>
+                    <hr class="my-2"/>
+                    <h6 class="text-muted font-weight-normal" data-lang="tree_information">
+                        Tree information:
+                    </h6>
+                    <div class="row row-xs">
+                        <div class="col-4" data-lang="t_recover">
+                            <a id="expand-btn" href="javascript:void(0)"
+                               class="btn btn-outline-secondary btn-block btn-sm disabled">
+                                <i class="fa fa-expand" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="col-4" title="Show leafs
+                                            name" data-lang="t_show">
+                            <a id="showLeafs-btn" href="javascript:void(0)"
+                               class="btn btn-outline-secondary btn-block btn-sm">
+                                <i class="fa fa-tasks" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="col-4" title="Data info
+                                            label" data-lang="t_dlabel">
+                            <a id="show-source-from-tips" href="javascript:void(0)"
+                               class="btn btn-secondary btn-block btn-sm">
+                                <i class="fa fa-vcard-o" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!--                    <div id="lineage-types-panel" style="display: none">-->
+                    <!--                        <hr class="my-2">-->
+                    <!--                        <h6 class="text-muted font-weight-normal">Lineage marker:</h6>-->
+                    <!--                        <div class="row row-xs">-->
+                    <!--                            <div class="col-4 text-center">-->
+                    <!--                                Type-->
+                    <!--                            </div>-->
+                    <!--                            <div class="col-8" id="lineage-types">-->
+                    <!--                                <div class="custom-control custom-radio custom-control-inline">-->
+                    <!--                                    <input type="radio" id="type1" name="lineage-maker-type" value="None"-->
+                    <!--                                           class="custom-control-input" checked>-->
+                    <!--                                    <label class="custom-control-label" for="type1">None</label>-->
+                    <!--                                </div>-->
+                    <!--                                <div class="custom-control custom-radio custom-control-inline">-->
+                    <!--                                    <input type="radio" id="type2" name="lineage-maker-type" value="L/S"-->
+                    <!--                                           class="custom-control-input">-->
+                    <!--                                    <label class="custom-control-label" for="type2">L/S</label>-->
+                    <!--                                </div>-->
+                    <!--                                <div class="custom-control custom-radio custom-control-inline">-->
+                    <!--                                    <input type="radio" id="type3" name="lineage-maker-type" value="A/B/C"-->
+                    <!--                                           class="custom-control-input">-->
+                    <!--                                    <label class="custom-control-label" for="type3">A/B/C</label>-->
+                    <!--                                </div>-->
+                    <!--                                <div class="custom-control custom-radio custom-control-inline">-->
+                    <!--                                    <input type="radio" id="type4" name="lineage-maker-type" value="S-D614G"-->
+                    <!--                                           class="custom-control-input">-->
+                    <!--                                    <label class="custom-control-label" for="type4">S-D614G</label>-->
+                    <!--                                </div>-->
+                    <!--                            </div>-->
+                    <!--                            <div class="col-4 mt-3 text-center">-->
+                    <!--                                Style-->
+                    <!--                            </div>-->
+                    <!--                            <div class="col-8 mt-3">-->
+                    <!--                                <select id="lineage-maker-style" class="custom-select custom-select-sm">-->
+                    <!--                                    <option value="annotation_sideward_clade" selected>Sideward</option>-->
+                    <!--                                    <option value="annotation_internal_node_in_situ">In situ</option>-->
+                    <!--                                    <option value="annotation_internal_node_to_leaf">Node to leaf</option>-->
+                    <!--                                    <option value="annotation_leaf_name">Leaf names</option>-->
+                    <!--                                </select>-->
+                    <!--                            </div>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+                </div>
+            </div>
+            <!-- <a href="#coll-2" data-toggle="collapse" class="form-title"><span data-lang="branch_display">Branch
+                    display</span><i class="fa fa-chevron-up"></i></a>
+            <div class="collapse show" id="coll-2">
+                <div class="form-content">
+                    <div class="row row-xs">
+                        <div class="col-6" data-lang="branch_length">
+                            Branch length:
+                        </div>
+                        <div class="col-6">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" id="branch1" name="branch-length" value="scale_collectionDate"
+                                    class="custom-control-input" checked />
+                                <label class="custom-control-label" for="branch1" data-lang="time">Time</label>
+                            </div>
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" id="branch2" name="branch-length" value="scale_divergence"
+                                    class="custom-control-input" />
+                                <label class="custom-control-label" for="branch2"
+                                    data-lang="divergence">Divergence</label>
+                            </div>
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" id="branch3" name="branch-length" value="scale_mutation"
+                                    class="custom-control-input" />
+                                <label class="custom-control-label" for="branch3"
+                                    data-lang="mutation">Mutation</label>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-2" />
+                    <div class="row row-xs align-items-center">
+                        <div class="col-6">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="branch4" />
+                                <label class="custom-control-label" for="branch4" data-lang="branch_label">Branch
+                                    label</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <select id="label-type" class="custom-select custom-select-sm">
+                                <option value="name" selected data-lang="name">Name</option>
+                                <option value="mutation" data-lang="mutation">
+                                    Mutation
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <a href="#coll-3" data-toggle="collapse" class="form-title">
+                <span data-lang="tree_layout">Tree layout</span><i class="fa fa-chevron-up"></i></a>
+            <div class="collapse show" id="coll-3">
+                <div class="form-content">
+                    <nav class="d-none">
+                        <div class="nav nav-pills d-flex justify-content-center tool-tabs" id="nav-tab"
+                             role="tablist">
+                            <a title="rectangular layout" data-lang="t_reclayout" id="nav-rectangular-tab"
+                               class="nav-item nav-link p-1 mr-2 active" href="#nav-rectangular" role="tab"
+                               aria-controls="nav-rectangular" data-toggle="tab">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                    <polygon points="17 14 17 13 17
+                                                        11 17 10 19 10 19 8 17 8
+                                                        15 8 15 10 15 11 13 11
+                                                        13 8 13 6 13 5 17 5 17 3
+                                                        13 3 11 3 11 5 11 6 8 6
+                                                        6 6 6 8 6 11 2 11 2 13 6
+                                                        13 6 19 6 21 8 21 15 21
+                                                        15 19 8 19 8 13 8 11 8 8
+                                                        11 8 11 11 11 13 13 13
+                                                        15 13 15 14 15 16 17 16
+                                                        22 16 22 14"/>
+                                </svg>
+                            </a>
+
+                            <!--                            <a title="circular layout" data-lang="t_circlayout" id="nav-circular-tab"-->
+                            <!--                               class="nav-item nav-link p-1 mr-2" href="#nav-circular" role="tab"-->
+                            <!--                               aria-controls="nav-circular" data-toggle="tab">-->
+                            <!--                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">-->
+                            <!--                                    <polygon points="18 8 16 8 16-->
+                            <!--                                                            10 16 14.59 10 8.59-->
+                            <!--                                                            10 8 10 2 8 2 8 6 6-->
+                            <!--                                                            6 6 8 2 8 2 10 6 10-->
+                            <!--                                                            8 10 8.59 10 14.59-->
+                            <!--                                                            16 10 16 8 16 8 18 8-->
+                            <!--                                                            22 10 22 10 18 15 18-->
+                            <!--                                                            15 17 16 17 16 16 17-->
+                            <!--                                                            16 17 15 18 15 18 10-->
+                            <!--                                                            22 10 22 8"/>-->
+                            <!--                                </svg>-->
+                            <!--                            </a>-->
+
+                            <!--                            <a title="spiral layout" onclick="switchLayout('layout-spiral')" id="nav-spiral-tab"-->
+                            <!--                               class="nav-item nav-link p-1 mr-2"-->
+                            <!--                               href="#nav-spiral" aria-selected="false" role="tab"-->
+                            <!--                               aria-controls="nav-spiral" data-toggle="tab">-->
+                            <!--                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">-->
+                            <!--                                    <path d="M13.11,24A11.05,11.05,0,0,1,2.25,12.78,11.58,11.58,0,0,1,7.93,3a10.92,10.92,0,0,1,10.52-.84,1,1,0,1,1-.9,1.78A8.94,8.94,0,0,0,9,4.65a9.61,9.61,0,0,0-4.73,8.13A9.06,9.06,0,0,0,13.11,22,7,7,0,0,0,20,14.82a5.66,5.66,0,0,0-5.41-5.55,3.42,3.42,0,0,0-2.67.83A2.63,2.63,0,0,0,11,12c0,2.49,1.58,3,2,3a1.16,1.16,0,0,0,.85-.39c0-.06,0-.37-.56-.9a1,1,0,0,1,1.42-1.42c1.32,1.33,1.27,2.41,1,3.09A3,3,0,0,1,13,17c-1.66,0-4-1.55-4-5a4.65,4.65,0,0,1,1.58-3.39,5.36,5.36,0,0,1,4.21-1.32A7.68,7.68,0,0,1,22,14.82,9.05,9.05,0,0,1,13.11,24Z"/>-->
+                            <!--                                </svg>-->
+                            <!--                            </a>-->
+                            <!--                            <a title="slant layout" onclick="switchLayout('layout-slant')" id="nav-slant-tab"-->
+                            <!--                               class="nav-item nav-link p-1 mr-2"-->
+                            <!--                               href="#nav-slant" aria-selected="false" role="tab"-->
+                            <!--                               aria-controls="nav-slant" data-toggle="tab">-->
+                            <!--                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">-->
+                            <!--                                    <path d="M21.45,20.11l-7.78-3.89L15.84,15l4.79,1.92A1,1,0,0,0,21,17a1,1,0,0,0,.37-1.93l-3.28-1.31,3.4-1.89a1,1,0,1,0-1-1.74l-9,5h0L5.24,12,21.45,3.89a1,1,0,0,0-.9-1.78l-18,9a.28.28,0,0,0-.09.07.71.71,0,0,0-.28.28.28.28,0,0,0-.07.09s0,0,0,.07a1.17,1.17,0,0,0-.06.2.82.82,0,0,0,0,.36,1.17,1.17,0,0,0,.06.2s0,0,0,.07a.65.65,0,0,0,.1.15l0,.06a1.18,1.18,0,0,0,.28.22h0l18,9A.93.93,0,0,0,21,22a1,1,0,0,0,.89-.55A1,1,0,0,0,21.45,20.11Z"/>-->
+                            <!--                                </svg>-->
+                            <!--                            </a>-->
+                            <!--                            <a title="radial layout" onclick="switchLayout('layout-radial')" id="nav-radial-tab"-->
+                            <!--                               class="nav-item nav-link p-1"-->
+                            <!--                               href="#nav-radial" aria-selected="false" role="tab"-->
+                            <!--                               aria-controls="nav-radial" data-toggle="tab">-->
+                            <!--                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">-->
+                            <!--                                    <polygon-->
+                            <!--                                            points="22 13 15 13 14 13 14 12 13 12 13 11 12 11 12 10 11 10 11 9 11 2 9 2 9 9 2 9 2 11 9 11 10 11 10 12 11 12 11 13 12 13 12 14 13 14 13 15 13 22 15 22 15 15 22 15"/>-->
+                            <!--                                </svg>-->
+                            <!--                            </a>-->
+                        </div>
+                    </nav>
+                    <hr class="my-2 d-none"/>
+                    <div class="tab-content" id="nav-tabContent">
+                        <div id="nav-rectangular" class="tab-pane fade show active" role="tabpanel"
+                             aria-labelledby="nav-rectangular-tab">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="r-s-o" checked/>
+                                <label class="custom-control-label" for="r-s-o" data-lang="show_outgroup">Show
+                                    outgroup</label>
+                            </div>
+                            <!--                            <div class="row row-xs align-items-center mt-2">-->
+                            <!--                                <div class="col-3" data-lang="rotate">Rotate</div>-->
+                            <!--                                <div class="col-6 d-flex align-items-center">-->
+                            <!--                                    <input id="r-r-r" type="range" class="custom-range" min="0" max="360" step="1"-->
+                            <!--                                           value="0" data-id="r-r-i"/>-->
+                            <!--                                </div>-->
+                            <!--                                <div class="col-3">-->
+                            <!--                                    <input type="number" class="form-control form-control-sm" id="r-r-i" value="0"-->
+                            <!--                                           min="0" max="360" step="1" data-id="r-r-r"/>-->
+                            <!--                                </div>-->
+                            <!--                            </div>-->
+                            <!--                            <hr class="my-2"/>-->
+                            <!--                            <div class="d-flex flex-column">-->
+                            <!--                                <div>-->
+                            <!--                                    <div class="custom-control custom-radio custom-control-inline">-->
+                            <!--                                        <input type="radio" id="r-p" name="rectangular-mode" value="phylogram"-->
+                            <!--                                               class="custom-control-input" checked/>-->
+                            <!--                                        <label class="custom-control-label" for="r-p"-->
+                            <!--                                               data-lang="phylogram">Phylogram</label>-->
+                            <!--                                    </div>-->
+                            <!--                                    <div class="custom-control custom-checkbox custom-control-inline mr-2">-->
+                            <!--                                        <input type="checkbox" id="r-att" class="custom-control-input"-->
+                            <!--                                               value="align-to-tip"/>-->
+                            <!--                                        <label class="custom-control-label" for="r-att" data-lang="att">Align to-->
+                            <!--                                            tip</label>-->
+                            <!--                                    </div>-->
+                            <!--                                </div>-->
+                            <!--                                <div>-->
+                            <!--                                    <div class="custom-control custom-radio custom-control-inline">-->
+                            <!--                                        <input type="radio" id="r-catt" name="rectangular-mode"-->
+                            <!--                                               value="cladogram-align-to-tip" class="custom-control-input"/>-->
+                            <!--                                        <label class="custom-control-label" for="r-catt" data-lang="catt">Cladogram-->
+                            <!--                                            align to tip</label>-->
+                            <!--                                    </div>-->
+                            <!--                                </div>-->
+                            <!--                                <div>-->
+                            <!--                                    <div class="custom-control custom-radio custom-control-inline">-->
+                            <!--                                        <input type="radio" id="r-cwel" name="rectangular-mode"-->
+                            <!--                                               value="cladogram-with-equal-length" class="custom-control-input"/>-->
+                            <!--                                        <label class="custom-control-label" for="r-cwel" data-lang="cwel">Cladogram-->
+                            <!--                                            with equal length</label>-->
+                            <!--                                    </div>-->
+                            <!--                                </div>-->
+                            <!--                            </div>-->
+                            <hr class="my-2"/>
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="r-show-root" checked/>
+                                <label class="custom-control-label" for="r-show-root" data-lang="show_root">Show
+                                    root</label>
+                            </div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="r-rl-r" type="range" class="custom-range" min="0" max="100" step="1"
+                                           value="10" data-id="r-rl-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="r-rl-i" value="10"
+                                           min="0" max="100" step="1" data-id="r-rl-r"/>
+                                </div>
+                            </div>
+                            <div data-lang="curvature">Curvature</div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="r-c-r" type="range" class="custom-range" min="0" max="100" step="1"
+                                           value="0" data-id="r-c-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="r-c-i" value="0"
+                                           min="0" max="100" step="1" data-id="r-c-r"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="nav-circular" class="tab-pane fade" role="tabpanel"
+                             aria-labelledby="nav-circular-tab">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="c-s-o"/>
+                                <label class="custom-control-label" for="c-s-o" data-lang="show_outgroup">Show
+                                    outgroup</label>
+                            </div>
+                            <!--                            <div class="row row-xs align-items-center">-->
+                            <!--                                <div class="col-3">-->
+                            <!--                                    Zoom-->
+                            <!--                                </div>-->
+                            <!--                                <div class="col-6 d-flex align-items-center">-->
+                            <!--                                    <input id="c-w-r" type="range" class="custom-range" min="0" max="100" step="1"-->
+                            <!--                                           value="5"-->
+                            <!--                                           data-id="c-w-i">-->
+                            <!--                                </div>-->
+                            <!--                                <div class="col-3">-->
+                            <!--                                    <input type="number" class="form-control form-control-sm" id="c-w-i" value="5"-->
+                            <!--                                           min="0"-->
+                            <!--                                           max="100" step="1" data-id="c-w-r">-->
+                            <!--                                </div>-->
+                            <!--                            </div>-->
+                            <div class="row row-xs align-items-center mt-2">
+                                <div class="col-3" data-lang="rotate">Rotate</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="c-r-r" type="range" class="custom-range" min="0" max="360" step="1"
+                                           value="0" data-id="c-r-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="c-r-i" value="0"
+                                           min="0" max="360" step="1" data-id="c-r-r"/>
+                                </div>
+                            </div>
+                            <hr class="my-2"/>
+                            <div class="d-flex flex-column">
+                                <div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" id="c-p" name="c-mode" value="phylogram"
+                                               class="custom-control-input" checked/>
+                                        <label class="custom-control-label" for="c-p"
+                                               data-lang="phylogram">Phylogram</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox custom-control-inline mr-2">
+                                        <input type="checkbox" class="custom-control-input" id="c-att"/>
+                                        <label class="custom-control-label" for="c-att" data-lang="att">Align to
+                                            tip</label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" id="c-c-a-t-p" name="c-mode"
+                                               value="cladogram-align-to-tip" class="custom-control-input"/>
+                                        <label class="custom-control-label" for="c-c-a-t-p"
+                                               data-lang="catt">Cladogram align to tip</label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" id="c-c-w-q-l" name="c-mode"
+                                               value="cladogram-with-equal-length" class="custom-control-input"/>
+                                        <label class="custom-control-label" for="c-c-w-q-l"
+                                               data-lang="cwel">Cladogram with equal length</label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" id="c-i-c" name="c-mode" value="inner-cladogram"
+                                               class="custom-control-input"/>
+                                        <label class="custom-control-label" for="c-i-c"
+                                               data-lang="inner_cladogram">Inner cladogram</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="my-2"/>
+
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="c-s-r" checked/>
+                                <label class="custom-control-label" for="c-s-r" data-lang="show_root">Show
+                                    root</label>
+                            </div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="c-rl-r" type="range" class="custom-range" min="0" max="100" step="1"
+                                           value="0" data-id="c-rl-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="c-rl-i" value="0"
+                                           min="0" max="100" step="1" data-id="c-rl-r"/>
+                                </div>
+                            </div>
+                            <div data-lang="start_degree">Start degree</div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="c-sd-r" type="range" class="custom-range" min="0" max="360" step="1"
+                                           value="0" data-id="c-sd-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="c-sd-i" value="0"
+                                           min="0" max="360" step="1" data-id="c-sd-r"/>
+                                </div>
+                            </div>
+                            <div data-lang="extent_degree">Extent degree</div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="c-ed-r" type="range" class="custom-range" min="0" max="360" step="1"
+                                           value="360" data-id="c-ed-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="c-ed-i"
+                                           value="360" min="0" max="360" step="1" data-id="c-ed-r"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="nav-spiral" class="tab-pane fade" role="tabpanel" aria-labelledby="nav-spiral-tab">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="show1"/>
+                                <label class="custom-control-label" for="show1">Show outgroup</label>
+                            </div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-3">Zoom</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <input type="range" class="custom-range" min="0" max="5" step="1" value="0"
+                                           data-id="range1"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="range1" value="0"
+                                           min="0" max="5" step="1"/>
+                                </div>
+                            </div>
+                            <div class="row row-xs align-items-center mt-2">
+                                <div class="col-3">Rotate</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <input type="range" class="custom-range" min="0" max="5" step="1" value="0"
+                                           data-id="range3"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="range3" value="0"
+                                           min="0" max="5" step="1"/>
+                                </div>
+                            </div>
+                            <hr class="my-2"/>
+                            <div class="d-flex flex-column">
+                                <div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" id="tree01" name="tree1" class="custom-control-input"/>
+                                        <label class="custom-control-label" for="tree01">Phylogram</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" id="tree02" name="tree1" class="custom-control-input"/>
+                                        <label class="custom-control-label" for="tree02">Cladogram</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="my-2"/>
+
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="show2"/>
+                                <label class="custom-control-label" for="show2">Show root</label>
+                            </div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-6 d-flex align-items-center">
+                                    <input type="range" class="custom-range" min="0" max="5" step="1" value="0"
+                                           data-id="range5" disabled/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="range5" value="0"
+                                           min="0" max="5" step="1" disabled/>
+                                </div>
+                            </div>
+                            <div>Start degree</div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-6 d-flex align-items-center">
+                                    <input type="range" class="custom-range" min="0" max="5" step="1" value="0"
+                                           data-id="range4"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="range4" value="0"
+                                           min="0" max="5" step="1"/>
+                                </div>
+                            </div>
+                            <div>Extent degree</div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-6 d-flex align-items-center">
+                                    <input type="range" class="custom-range" min="0" max="5" step="1" value="0"
+                                           data-id="range4"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="range4" value="0"
+                                           min="0" max="5" step="1"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="nav-slant" class="tab-pane fade" role="tabpanel" aria-labelledby="nav-slant-tab">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="s-so"/>
+                                <label class="custom-control-label" for="s-so">Show outgroup</label>
+                            </div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-3">Vertical</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="s-v-r" type="range" class="custom-range" min="-50" max="50" step="1"
+                                           value="0" data-id="s-v-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="s-v-i" value="0"
+                                           min="-50" max="50" step="1"/>
+                                </div>
+                            </div>
+                            <div class="row row-xs align-items-center mt-2">
+                                <div class="col-3">Horizo.</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="s-h-r" type="range" class="custom-range" min="-50" max="50" step="1"
+                                           value="0" data-id="s-h-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="s-h-i" value="0"
+                                           min="-50" max="50" step="1"/>
+                                </div>
+                            </div>
+                            <div class="row row-xs align-items-center mt-2">
+                                <div class="col-3">Rotate</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="s-r-r" type="range" class="custom-range" min="0" max="360" step="1"
+                                           value="0" data-id="s-r-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="s-r-i" value="0"
+                                           min="0" max="360" step="1"/>
+                                </div>
+                            </div>
+                            <hr class="my-2"/>
+                            <div>Leaf location ratio</div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="s-llr-r" type="range" class="custom-range" min="0" max="100" step="1"
+                                           value="0" data-id="s-llr-i"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="s-llr-i" value="0"
+                                           min="0" max="100" step="1"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="nav-radial" class="tab-pane fade" role="tabpanel" aria-labelledby="nav-radial-tab">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="r-so"/>
+                                <label class="custom-control-label" for="r-so">Show outgroup</label>
+                            </div>
+                            <div class="row row-xs align-items-center">
+                                <div class="col-3">Zoom</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="r-wr" type="range" class="custom-range" min="-50" max="50" step="1"
+                                           value="0" data-id="r-wi"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="r-wi" value="0"
+                                           min="-50" max="50" step="1"/>
+                                </div>
+                            </div>
+                            <div class="row row-xs align-items-center mt-2">
+                                <div class="col-3">Rotate</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <input id="r-rr" type="range" class="custom-range" min="-50" max="50" step="1"
+                                           value="0" data-id="range3"/>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" class="form-control form-control-sm" id="r-ri" value="0"
+                                           min="-50" max="50" step="1"/>
+                                </div>
+                            </div>
+                            <hr class="my-2"/>
+                            <div class="d-flex flex-column">
+                                <div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" id="r-l-p" name="r-mode" value="phylogram"
+                                               class="custom-control-input"/>
+                                        <label class="custom-control-label" for="r-l-p">Phylogram</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" id="r-l-c" name="r-mode" value="cladogram"
+                                               class="custom-control-input"/>
+                                        <label class="custom-control-label" for="r-l-c">Cladogram</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#coll-5" data-toggle="collapse" class="form-title"><span data-lang="color_schemer">Color
+                        schemer</span><i class="fa fa-chevron-up"></i></a>
+            <div class="collapse show" id="coll-5">
+                <div class="form-content">
+                    <div class="d-flex flex-column">
+                        <div>
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" value="no_color_rending" id="cs-n-c-r" name="cs"
+                                       class="custom-control-input"/>
+                                <label class="custom-control-label" for="cs-n-c-r" data-lang="ncr">No color
+                                    rendering</label>
+                            </div>
+                        </div>
+                        <hr class="my-2 mx-0">
+                        <div class="d-flex justify-content-between">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" value="countries_and_regions" id="cs-c-r" name="cs"
+                                       class="custom-control-input">
+                                <label class="custom-control-label" for="cs-c-r" data-lang="countries_regions">Countries
+                                    & regions</label>
+                            </div>
+                            <a id="cs-c-r-adjust" data-id="cs-c-r" href="javascript:void(0);"
+                               class="btn btn-secondary btn-sm color-adjust "
+                               data-toggle="modal" data-target=".color-country" data-lang="legend">Legend</a>
+                        </div>
+
+                        <!-- <hr class="my-2 mx-0">
+                        <div class="d-flex justify-content-between">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" value="gender" id="cs-g" name="cs" class="custom-control-input">
+                                <label class="custom-control-label" for="cs-g" data-lang="gender">Gender</label>
+                            </div>
+                            <a href="javascript:void(0);" data-id="cs-g" class="btn btn-secondary btn-sm color-adjust"
+                               data-toggle="modal" data-target=".color-gender" data-lang="legend">Legend</a>
+                        </div>
+                        <hr class="my-2 mx-0">
+                        <div class="d-flex justify-content-between">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" value="patient_age" id="cs-p-a" name="cs"
+                                       class="custom-control-input">
+                                <label class="custom-control-label" for="cs-p-a" data-lang="patient_age">Patient
+                                    Age</label>
+                            </div>
+                            <a href="javascript:void(0);" data-id="cs-p-a"
+                               class="btn btn-secondary btn-sm color-adjust" data-toggle="modal"
+                               data-target=".color-age" data-lang="legend">Legend</a>
+                        </div>-->
+                        <hr class="my-2 mx-0"/>
+                        <div class="d-flex justify-content-between">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" value="collection_date" id="cs-c-d" name="cs"
+                                       class="custom-control-input"/>
+                                <label class="custom-control-label" for="cs-c-d"
+                                       data-lang="collection_date">Collection date
+                                </label>
+                            </div>
+                            <a href="javascript:void(0);" data-id="cs-c-d"
+                               class="btn btn-secondary btn-sm color-adjust" data-toggle="modal"
+                               data-target=".color-date" data-lang="legend">Legend</a>
+                        </div>
+                        <div id="cs-c-d-un-support" style="display: none">
+                            <div class="cs-un-support">
+                                Only when [Branch length=Time] is supported
+                            </div>
+                        </div>
+                        <hr class="my-2 mx-0"/>
+                        <div class="d-flex justify-content-between">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" value="customization" id="cs-c" name="cs"
+                                       class="custom-control-input" disabled/>
+                                <label class="custom-control-label" for="cs-c" data-lang="acs">Customization</label>
+                            </div>
+                        </div>
+                        <div class="text-center my-2">
+                            <input id="cs-c-f-u" type="file" style="display: none" accept=".ccs.txt"/>
+                            <a onclick="document.getElementById('cs-c-f-u').click()" href="javascript:void(0);"
+                               class="btn btn-primary" data-lang="acs">Add
+                                customed scheme</a>
+                            <div id="error-read-ccs-tip" style="color: red; font-weight: bold; display: none">
+                                Unable to read the file, unknown file format
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#coll-8" data-toggle="collapse" class="form-title sensitive-obj collapsed">
+                <span data-lang="S0010">Identification of non-mutated path</span><i class="fa fa-chevron-up"></i></a>
+            <div class="collapse sensitive-obj" id="coll-8">
+                <div class="form-content">
+                    <div class="col-12 d-flex align-items-center p-0 justify-content-between">
+                        <h6 class="text-muted font-weight-normal" data-lang="S0011">CGB ID</h6>
+                        <button type="button" id="cold-search-clear-btn"
+                                data-lang="clear"
+                                class="btn btn-outline-secondary btn-sm m-1 " style="word-break: keep-all; width: 75px;">
+                            Clear
+                        </button>
+                    </div>
+                    <div class="col-12 d-flex align-items-center p-0">
+
+                        <input id="cold-search-val" placeholder="CGB35.120" type="text"
+                               class="form-control form-control-sm"/>
+                        <button type="button" id="cold-search-btn"
+                                data-lang="S0012"
+                                data-title-lang="_title_T0001"
+                                class="btn btn-outline-secondary btn-sm m-1 " style="word-break: keep-all; width: 80px;">
+                            Highlight
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#coll-6" data-toggle="collapse" class="form-title"><span data-lang="genome_browser">Genome
+                        browser</span><i class="fa fa-chevron-up"></i></a>
+            <div class="collapse show" id="coll-6">
+                <div class="form-content">
+                    <!--                    <div class="mb-2">Expension area:</div>-->
+                    <div class="row row-xs">
+                        <div class="col-6" data-lang="start_position">
+                            Start position:
+                        </div>
+                        <div class="col-6">
+                            <input type="number" class="form-control form-control-sm" value="1" min="1" max="29903"
+                                   step="1" id="gb-start"/>
+                        </div>
+                    </div>
+                    <div class="row row-xs mt-2">
+                        <div class="col-6" data-lang="end_position">End location:</div>
+                        <div class="col-6">
+                            <input type="number" class="form-control form-control-sm" value="29903" min="1"
+                                   max="29903" step="1" id="gb-end"/>
+                        </div>
+                        <div class="col-12">
+                            <div data-lang="move">Move</div>
+                            <div class="row row-xs mt-2">
+                                <div id="gb-brush-to-left" data-id="toLeft" class="col-2" data-lang="t_movelef"
+                                     title="Move to the
+                                                            far left">
+                                    <a href="javascript:void(0)" class="btn btn-outline-secondary btn-block btn-sm">
+                                        <i class="fa fa-caret-left" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <div id="gb-brush-to-left-big-step" data-id="bigStepLeft" class="col-2"
+                                     data-lang="t_bigstepl" title="Take a big
+                                                            step to the left">
+                                    <a href="javascript:void(0)" class="btn btn-outline-secondary btn-block btn-sm">
+                                        <i class="fa fa-angle-double-left" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <div id="gb-brush-to-left-small-step" data-id="smallStepLeft" class="col-2"
+                                     data-lang="t_smlstepl" title="Take a small
+                                                            step to the left">
+                                    <a href="javascript:void(0)" class="btn btn-outline-secondary btn-block btn-sm">
+                                        <i class="fa fa-angle-left" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <div id="gb-brush-to-right-small-step" data-id="smallStepRight" class="col-2"
+                                     data-lang="t_smlstepr" title="Take a small
+                                                            step to the right">
+                                    <a href="javascript:void(0)" class="btn btn-outline-secondary btn-block btn-sm">
+                                        <i class="fa fa-angle-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <div id="gb-brush-to-right-big-step" data-id="bigStepRight" class="col-2"
+                                     data-lang="t_bigstepr" title="Take a big
+                                                            step to the right">
+                                    <a href="javascript:void(0)" class="btn btn-outline-secondary btn-block btn-sm">
+                                        <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <div id="gb-brush-to-right" data-id="toRight" class="col-2" data-lang="t_moveri"
+                                     title="Move to the
+                                                            far right">
+                                    <a href="javascript:void(0)" class="btn btn-outline-secondary btn-block btn-sm">
+                                        <i class="fa fa-caret-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-2 mx-0"/>
+                    <div class="mb-2" data-lang="similarity_plot">
+                        Similarity plot
+                    </div>
+                    <hr class="my-2 mx-0"/>
+                    <div class="row row-xs mt-2">
+                        <div class="col-6" data-lang="sequence_name">Sequence name</div>
+                        <div class="col-6 text-right" data-lang="color">Color</div>
+                    </div>
+                    <div class="row row-xs mt-2">
+                        <div class="col-6">Bat-CoV-RaTG13</div>
+                        <div class="col-6 text-right">
+                            <div id="Bat-CoV-RaTG13"
+                                 class="colorpicker-default colorpicker-48 colorpicker-element mt-1">
+                                <span class="colorpicker-input-addon"><i></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row row-xs mt-2">
+                        <div class="col-6">Pangolin-CoV</div>
+                        <div class="col-6 text-right">
+                            <div id="Pangolin-CoV"
+                                 class="colorpicker-default colorpicker-48 colorpicker-element mt-1">
+                                <span class="colorpicker-input-addon"><i></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row row-xs mt-2">
+                        <div class="col-6">Human-SARS-CoV</div>
+                        <div class="col-6 text-right">
+                            <div id="Human-SARS-CoV"
+                                 class="colorpicker-default colorpicker-48 colorpicker-element mt-1">
+                                <span class="colorpicker-input-addon"><i></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row row-xs mt-2">
+                        <div class="col-6">Bat-SARS-CoV1</div>
+                        <div class="col-6 text-right">
+                            <div id="Bat-SARS-CoV1"
+                                 class="colorpicker-default colorpicker-48 colorpicker-element mt-1">
+                                <span class="colorpicker-input-addon"><i></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row row-xs mt-2">
+                        <div class="col-6">Bat-SARS-CoV2</div>
+                        <div class="col-6 text-right">
+                            <div id="Bat-SARS-CoV2"
+                                 class="colorpicker-default colorpicker-48 colorpicker-element mt-1">
+                                <span class="colorpicker-input-addon"><i></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!--                    <hr class="my-2 mx-0">-->
+                    <!--                    <div class="row row-xs mt-2">-->
+                    <!--                        <div class="col-5">-->
+                    <!--                            Window-->
+                    <!--                        </div>-->
+                    <!--                        <div class="col-7">-->
+                    <!--                            <div class="row row-xs">-->
+                    <!--                                <div class="col-4">-->
+                    <!--                                    Step-->
+                    <!--                                </div>-->
+                    <!--                                <div class="col-8">-->
+                    <!--                                    <input type="number" class="form-control form-control-sm" id="range1" value="45"-->
+                    <!--                                           min="0" max="500" step="1">-->
+                    <!--                                </div>-->
+                    <!--                            </div>-->
+                    <!--                            <div class="row row-xs mt-2">-->
+                    <!--                                <div class="col-4">-->
+                    <!--                                    Size-->
+                    <!--                                </div>-->
+                    <!--                                <div class="col-8">-->
+                    <!--                                    <input type="number" class="form-control form-control-sm" id="range1" value="180"-->
+                    <!--                                           min="0" max="500" step="1">-->
+                    <!--                                </div>-->
+                    <!--                            </div>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+                    <hr class="my-2 mx-0"/>
+                    <div class="row row-xs">
+                        <div class="col-6" data-lang="alignment_view">
+                            Alignment view
+                        </div>
+                        <div class="col-6">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" id="view01" name="alignmentView" value="nucleotide"
+                                       class="custom-control-input" checked/>
+                                <label class="custom-control-label" for="view01"
+                                       data-lang="nucleotide">Nucleotide</label>
+                            </div>
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" id="view02" name="alignmentView" value="amino_acid"
+                                       class="custom-control-input"/>
+                                <label class="custom-control-label" for="view02" data-lang="amino_acid">Amino
+                                    acid</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#coll-7" data-toggle="collapse" class="form-title collapsed" aria-expanded="false">
+                <span data-lang="udt">User defined tracks</span><i class="fa fa-chevron-up"></i></a>
+            <div class="collapse" id="coll-7">
+                <div class="form-content">
+                    <div class="text-center pt-4">
+                        <h6 class="text-muted mb-3" data-lang="please_download">
+                            Please download the Desktop version to use this function.
+                        </h6>
+                        <a href="#" target="_blank" class="btn btn-secondary btn-sm download-desktop-a">
+                            <i class="fa fa-download mr-1"></i>
+                            <span data-lang="download_desktop">Download Desktop</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page-right">
+        <div class="action-area" style="z-index: 15">
+            <a class="zoom-in" href="javascript:void(0);" data-toggle="tooltip" data-placement="left"
+               title="Zoom in" data-lang="t_zoomin"><i class="fa fa-plus"></i></a>
+            <a class="zoom-out" href="javascript:void(0);" data-toggle="tooltip" data-placement="left"
+               title="Zoom out" data-lang="t_zoomout"><i class="fa fa-minus"></i></a>
+            <a class="zoom-reset" href="javascript:void(0);" data-toggle="tooltip" data-placement="left"
+               title="Reset" data-lang="t_reset"><i class="fa fa-refresh"></i></a>
+            <hr class="my-2"/>
+            <a class="export-svg" href="javascript:void(0);" data-toggle="tooltip" data-placement="left"
+               title="Export as SVG" data-lang="t_exportsvg">
+                <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="30" viewBox="0 0 126 126"
+                     enable-background="new 0 0 126 126" xml:space="preserve">
+                        <path d="M102.328,48.928h-2.449V37.11c0-0.074-0.012-0.148-0.021-0.223c-0.004-0.469-0.154-0.93-0.475-1.295L79.717,13.127
+                                                c-0.006-0.006-0.012-0.008-0.016-0.014c-0.117-0.131-0.254-0.24-0.398-0.334c-0.043-0.029-0.086-0.053-0.131-0.078
+                                                c-0.125-0.068-0.258-0.125-0.395-0.166c-0.037-0.01-0.07-0.025-0.107-0.035c-0.148-0.035-0.303-0.057-0.459-0.057H29.879
+                                                c-2.207,0-4,1.795-4,4v32.484H23.43c-3.157,0-5.717,2.559-5.717,5.717v29.73c0,3.156,2.56,5.717,5.717,5.717h2.449v20.352
+                                                c0,2.205,1.793,4,4,4h66c2.205,0,4-1.795,4-4V90.092h2.449c3.157,0,5.717-2.561,5.717-5.717v-29.73
+                                                C108.045,51.487,105.485,48.928,102.328,48.928z
+                                                M29.879,16.444h46.332v20.465c0,1.105,0.896,2,2,2h17.668v10.02h-66V16.444z
+                                                M74.633,54.234L64.572,84.102h-7.887l-9.572-29.868h7.401l3.633,12.629c1.02,3.545,1.95,6.957,2.659,10.679h0.133
+                                                c0.752-3.59,1.683-7.134,2.702-10.546l3.812-12.763H74.633z
+                                                M24.556,82.728l1.373-5.584c1.817,0.93,4.609,1.861,7.489,1.861
+                                                c3.102,0,4.742-1.284,4.742-3.234c0-1.861-1.419-2.925-5.009-4.21c-4.963-1.728-8.197-4.475-8.197-8.817
+                                                c0-5.097,4.254-8.996,11.299-8.996c3.368,0,5.85,0.708,7.622,1.506l-1.505,5.451c-1.197-0.577-3.323-1.418-6.249-1.418
+                                                c-2.924,0-4.343,1.33-4.343,2.88c0,1.906,1.683,2.749,5.54,4.21c5.272,1.95,7.754,4.697,7.754,8.906
+                                                c0,5.008-3.854,9.262-12.054,9.262C29.607,84.545,26.238,83.659,24.556,82.728z
+                                                M95.879,109.36h-66V90.092h66V109.36z
+                                                M102.418,82.728c-2.082,0.708-6.025,1.685-9.969,1.685c-5.451,0-9.395-1.375-12.143-4.032c-2.748-2.57-4.253-6.471-4.21-10.857
+                                                c0.046-9.927,7.269-15.599,17.062-15.599c3.854,0,6.824,0.754,8.286,1.462l-1.419,5.408c-1.64-0.709-3.676-1.287-6.956-1.287
+                                                c-5.629,0-9.882,3.191-9.882,9.661c0,6.16,3.854,9.793,9.395,9.793c1.551,0,2.791-0.178,3.322-0.443V72.27h-4.606v-5.273h11.12
+                                                V82.728z" fill="#007bff"></path>
+                    </svg>
+            </a>
+        </div>
+
+        <div class="panel-container-vertical">
+            <div class="panel-top">
+                <ul class="nav nav-line" id="tree-nav-tabs" role="tablist">
+                    <li class="nav-item" data-name="Global Tree">
+                        <a class="nav-link active" data-toggle="tab" href="#" data-name="Global Tree"
+                           data-lang="entire_tree">Global Tree</a>
+                    </li>
+                    <li id="tabs-right-menu" class="nav-item text-right flex-grow-1">
+                        <div class="d-flex justify-content-end">
+                            <div class="mx-1">
+                                <div class="input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                            <span class="input-group-text">
+                                                <i class="fa fa-download"></i>
+                                            </span>
+                                    </div>
+                                    <div class="input-group-append">
+                                            <span class="input-group-text bg-white">
+                                                <a href="https://ngdc.cncb.ac.cn/ncov/apis/"
+                                                   target="_blank" class="text-dark"
+                                                   data-lang="download_data_str">Download Data</a></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mx-1">
+                                <div class="input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                            <span class="input-group-text">
+                                                <i class="fa fa-download"></i>
+                                            </span>
+                                    </div>
+                                    <div class="input-group-append">
+                                            <span class="input-group-text bg-white">
+                                                <a href="#"
+                                                   target="_blank" class="text-dark download-desktop-a"
+                                                   data-lang="download_desktop">Download Desktop</a></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mx-1">
+                                <div class="input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                            <span class="input-group-text" for="langSelect">
+                                                <i class="fa fa-language"></i>
+                                            </span>
+                                    </div>
+                                    <select class="custom-select" id="langSelect">
+                                        <option value="zh">中文</option>
+                                        <option selected value="en">English</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <div id="tree-div" style="height: calc(100% - 42px)">
+                    <div class="tooltip-tree" style="display: none">
+                        <div id="tooltip-loading" class="justify-content-center" style="padding: 12px">
+                            <i class="fa fa-spinner fa-spin" style="font-size: 1.5em"></i>
+                        </div>
+                        <div id="tooltip-data" style="display: none">
+                            <div class="tooltip-title">-</div>
+                            <div class="common-items">
+                                <ul>
+                                    <li class="leaf-items">
+                                        <b data-lang="acc_num">acc_num</b><b>:</b>
+                                        <span class="ttip-v-acc-num"></span>
+                                    </li>
+                                    <li>
+                                        <b>CGB ID:</b>
+                                        <span class="ttip-v-id"></span>
+                                    </li>
+                                    <li class="inner-items">
+                                        <b data-lang="no_of_children">Number of children</b><b>:</b>
+                                        <span class="ttip-v-no_of_children"></span>
+                                    </li>
+                                    <li class="inner-items">
+                                        <b data-lang="no_of_leaves">Number of leaves</b><b>:</b>
+                                        <span class="ttip-v-no_of_leaves"></span>
+                                    </li>
+                                    <li>
+                                        <b data-lang="branch_length">Branch length</b><b>:</b>
+                                        <span class="ttip-v-branch_length"></span>
+                                    </li>
+                                    <li>
+                                        <b data-lang="mutation_nt">Nucleotide mutations</b>
+                                        <span class="ttip-v-mutation-nt"></span>
+                                    </li>
+                                    <li>
+                                        <b data-lang="mutation_aa">Amino acid mutations</b>
+                                        <span class="ttip-v-mutation-aa"></span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="leaf-items">
+                                <ul>
+                                    <li>
+                                        <b data-lang="collection_date">collection_date</b><b>:</b>
+                                        <span class="ttip-v-coll-date"></span>
+                                    </li>
+                                    <li>
+                                        <b data-lang="gender">gender</b><b>:</b>
+                                        <span class="ttip-v-gender"></span>
+                                    </li>
+                                    <li>
+                                        <b data-lang="patient_age">patient_age</b><b>:</b>
+                                        <span class="ttip-v-age"></span>
+                                    </li>
+                                    <li>
+                                        <b data-lang="S0019">countries_regions</b><b>:</b>
+                                        <span class="ttip-v-country"></span>
+                                    </li>
+                                    <li>
+                                        <b data-lang="province">province</b><b>:</b>
+                                        <span class="ttip-v-province"></span>
+                                    </li>
+                                    <li>
+                                        <b data-lang="pango_lineage">Pango lineage</b><b>:</b>
+                                        <span class="ttip-v-pango_lineage"></span>
+                                    </li>
+
+                                </ul>
+                            </div>
+                            <div class="inner-items">
+                                <ul>
+                                    <li>
+                                        <b data-lang="inf_date">inf_date</b><b>:</b>
+                                        <span class="ttip-v-inf-date"></span>
+                                    </li>
+                                    <li>
+                                        <b data-lang="confidence_in">confidence_in</b><b>:</b>
+                                        <span class="ttip-v-confidence-in"></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="other-items">
+                                <ul>
+                                    <li class="bg-light d-flex justify-content-center p-4 rounded-sm">
+                                        <img src="assets/images/outgroup/pangolin_bat_virus.png"
+                                             alt="pangolin_bat_virus">
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs-loader" style="display: none">
+                    <div class="page-loader__spinner mr-2"></div>
+                    <span data-lang="loading">Loading...</span>
+                </div>
+            </div>
+
+            <div id="data-hint" class="source-from-tips p-1 text-center"
+                 style="background-color: blanchedalmond; font-size: 12pt; display: none">
+                <a href="https://bigd.big.ac.cn" target="_blank" class="text-dark" style="text-decoration: none">
+                    <span data-lang="dpb"></span>
+                </a>
+                <span data-lang="hqgsb"></span>
+                <span data-lang="updated-on"></span>
+            </div>
+
+            <div class="panel-bottom">
+                <ul class="nav nav-tabs pl-2">
+                    <li class="nav-item active">
+                        <a href="#btm01" data-toggle="tab" aria-expanded="false" class="nav-link active"
+                           data-lang="genome_browser">
+                            Genome browser
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#btm03" data-toggle="tab" aria-expanded="false" class="nav-link"
+                           data-lang="lineage_tracing">
+                            Lineage tracing
+                        </a>
+                    </li>
+<!--                    <li class="nav-item">-->
+<!--                        <a href="#btm02" data-toggle="tab" aria-expanded="true" class="nav-link" data-lang="nne">-->
+<!--                            Non-neutral evolution-->
+<!--                        </a>-->
+<!--                    </li>-->
+                    <li class="nav-item">
+                        <a href="#btm04" data-toggle="tab" aria-expanded="false" class="nav-link"
+                           data-lang="acknowledgement">
+                            Acknowledgement
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content text-muted">
+                    <div class="tab-pane show active" id="btm01">
+                        <div class="genome-div" style="height: 450px"></div>
+                    </div>
+<!--                    <div class="tab-pane" id="btm02">-->
+<!--                        <div class="text-center pt-4">-->
+<!--                            <h6 class="text-muted mb-3" data-lang="module_available">-->
+<!--                                This module will be available in the next Desktop versions.-->
+<!--                                Please click the button bellow-->
+<!--                            </h6>-->
+<!--                            <a href="#" target="_blank" class="btn btn-secondary btn-sm download-desktop-a">-->
+<!--                                <i class="fa fa-download mr-1"></i>-->
+<!--                                <span data-lang="download_desktop">Download Desktop</span>-->
+<!--                            </a>-->
+<!--                        </div>-->
+<!--                    </div>-->
+                    <div class="tab-pane" id="btm03">
+                        <div class="p-2" id="lineage-tracing-panel">
+                            <div class="p-1">
+                                <div class="row align-items-center no-gutters">
+                                    <div class="mr-4" data-lang="t_import_file">
+                                        <span data-lang="import_file">Import file</span>
+                                        <i class="fa fa-info-circle ml-2" aria-hidden="true"></i></div>
+                                    <div class="col">
+                                        <input disabled id="lt-fasta-file-name" type="text"
+                                               class="form-control form-control-sm w-100 bg-white">
+                                    </div>
+                                    <div class="col-1">
+                                        <input id="lt-fasta-file" type="file" style="display: none"/>
+                                        <button type="button"
+                                                data-lang="load"
+                                                onclick="document.getElementById('lt-fasta-file').click()"
+                                                class="btn btn-outline-secondary btn-sm m-1 w-100">
+                                            Load
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row align-items-center no-gutters">
+                                    <div class="col">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <button type="button" id="lt-highlight-all"
+                                                        data-lang="highlight_all"
+                                                        class="btn btn-outline-secondary btn-sm m-1">
+                                                    Highlight all
+                                                </button>
+                                                <button type="button" id="lt-clear-highlight"
+                                                        data-lang="clear_grap_eff"
+                                                        class="btn btn-outline-secondary btn-sm m-1">
+                                                    Clear graphic effects
+                                                </button>
+                                                <button type="button" id="lt-export-table"
+                                                        data-lang="export_tb"
+                                                        class="btn btn-outline-secondary btn-sm m-1">
+                                                    Export table
+                                                </button>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <span data-lang="ambiguous_nu_strategy">Ambiguous nucletide strategy</span>
+                                                <select class="form-control form-control-sm ml-2 mr-4" name=""
+                                                        id="lt-an-strategy" style="width: 158px;">
+                                                    <option data-lang="S0025" value="0" data-title-lang="_title_T0004">Ignore ambiguities</option>
+                                                    <option data-lang="S0026" value="1" data-title-lang="_title_T0003">Ambiguous nucl. as diff. nucl.
+                                                    </option>
+                                                    <option data-lang="S0027" value="2" data-title-lang="_title_T0002">Exclude ambiguities</option>
+                                                </select>
+
+                                                <span data-lang="best_m_shown">Num. of best matches shown</span>
+                                                <input type="number" class="form-control form-control-sm ml-2"
+                                                       id="lt-matches-shown"
+                                                       value="10" min="1" max="100" step="1" data-id="r-rl-r"
+                                                       style="width: 75px;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-1">
+                                        <button type="button" id="lt-trace"
+                                                data-lang="trace"
+                                                class="btn btn-outline-secondary btn-sm m-1 w-100 bg-primary text-white border-0">
+                                            Trace
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <h6 class="mt-2" data-lang="trace_results">Trace Results:</h6>
+                            <table id="lt-trace-result-table"
+                                   class="table table-bordered table-hover table-sm table-striped">
+                                <thead>
+                                <tr class="bg-primary text-white">
+                                    <th scope="col" data-lang="query">Query</th>
+                                    <th scope="col" data-lang="target">Target</th>
+                                    <th scope="col" data-lang="similarity">Similarity</th>
+                                    <th scope="col" data-lang="mismatch">Mismatch</th>
+                                    <th scope="col" data-lang="differences">Differences</th>
+                                    <th scope="col" data-lang="color">Color</th>
+                                </tr>
+                                </thead>
+                                <tbody style="font-size: 14px;">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="btm04" style="padding: 8px">
+                            <span data-lang="acknowledgement_content"></span>
+                        <a href="https://bigd.big.ac.cn/ncov/release_genome?lang=en">link</a>
+                        <br>
+                        <span data-lang="ref"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal set-user-operator -->
+<div class="modal fade bd-example-modal-lg set_user_operator" role="dialog"
+     aria-labelledby="exampleModalCenterTitle6" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle60" data-lang="set_user_operator">
+                    Set user operator
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="max-height: 480px; overflow: auto">
+                <div class="choose_file">
+                    <div class="input-group mb-3">
+                        <input id="suo-f-u" type="file" style="display: none"/>
+                        <input id="user-operation-file-name" type="text" class="form-control" placeholder="Choose file">
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-secondary" type="button"
+                                    onclick="document.getElementById('suo-f-u').click()">Load
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <textarea id="user-operation-content" class="w-100 h-100" rows="40"></textarea>
+                <div id="user-operation-error-hint" style="color: red"></div>
+            </div>
+            <div class="modal-footer d-flex justify-content-end">
+                <div class="d-flex">
+                    <button type="button" class="btn btn-secondary mr-2" data-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" id="update-operation-by-txt">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal data-filter-country -->
+<div class="modal fade bd-example-modal-lg country-regions" tabindex="-1" role="dialog"
+     aria-labelledby="exampleModalCenterTitle1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle1" data-lang="countries_regions_ex">Countries &
+                    regions</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="filter-countries" class="modal-body" style="max-height:480px;overflow:auto">
+                <!--                <a href="#coll-cd01" data-toggle="collapse" class="form-title bg-light border-bottom"><span class="font-14">Africa</span><i-->
+                <!--                        class="fa fa-chevron-up"></i></a>-->
+                <!--                <div class="collapse show border-bottom" id="coll-cd01">-->
+                <!--                    <div class="form-content bg-light">-->
+                <!--                        <div class="form-group row align-items-center mb-1">-->
+                <!--                            <div class="col-md-12 font-14">-->
+                <!--                                <div class="custom-control custom-checkbox custom-control-inline">-->
+                <!--                                    <input type="checkbox" class="custom-control-input" id="countryAll">-->
+                <!--                                    <label class="custom-control-label" for="countryAll">Select All</label>-->
+                <!--                                </div>-->
+                <!--                                <div class="custom-control custom-checkbox custom-control-inline">-->
+                <!--                                    <input type="checkbox" class="custom-control-input" id="country1">-->
+                <!--                                    <label class="custom-control-label" for="country1">China</label>-->
+                <!--                                </div>-->
+                <!--                            </div>-->
+                <!--                        </div>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div>
+                    <!--                    <button type="button" class="btn btn-secondary pull-left">Reset</button>-->
+                    <div class="custom-control custom-checkbox custom-control-inline">
+                        <input type="checkbox" class="custom-control-input" id="global-select"/>
+                        <label class="custom-control-label" for="global-select" data-lang="global_country">Global</label>
+                    </div>
+                </div>
+                <div class="d-flex">
+                    <button type="button" class="btn btn-secondary mr-2" data-dismiss="modal" data-lang="close_country">Close</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal"
+                            id="apply-countries-filter" data-lang="save_country">Save
+                        changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal color-country -->
+<div class="modal fade bd-example-modal-lg color-country" tabindex="-1" role="dialog"
+     aria-labelledby="exampleModalCenterTitle2" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle2" data-lang="countries_regions_ex">
+                    Countries & regions
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="cs-countries" class="modal-body" style="max-height: 480px; overflow: auto">
+                <!--                <a href="#coll-cc01" data-toggle="collapse" class="form-title bg-light border-bottom"><span-->
+                <!--                        class="font-14">Africa</span><i-->
+                <!--                        class="fa fa-chevron-up"></i></a>-->
+                <!--                <div class="collapse show border-bottom" id="coll-cc01">-->
+                <!--                    <div class="form-content bg-light">-->
+                <!--                                        <div class="form-group row mb-0">-->
+                <!--                                            <div class="col-md-3">-->
+                <!--                                                <div class="input-group colorpicker-default colorpicker-element mb-2"-->
+                <!--                                                     data-toggle="tooltip" title="Algeria"-->
+                <!--                                                     data-colorpicker-id="1">-->
+                <!--                                                    <div class="input-group-prepend">-->
+                <!--                                                        <span class="input-group-text colorpicker-input-addon"-->
+                <!--                                                              tabindex="0"><i></i></span>-->
+                <!--                                                    </div>-->
+                <!--                                                    <div class="input-group-append flex-grow-1 flex-shrink-1 input-wd">-->
+                <!--                                                        <span class="input-group-text input-minwd bg-white d-inline-block text-truncate font-12">Algeria</span>-->
+                <!--                                                    </div>-->
+                <!--                                                </div>-->
+                <!--                                            </div>-->
+                <!--                                        </div>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div>
+                    <button id="cs-rbc1" type="button" class="btn btn-outline-secondary pull-left mr-2" data-lang="S0013">
+                        Reset by continents
+                    </button>
+                    <button id="cs-rbc2" type="button" class="btn btn-outline-secondary pull-left" data-lang="S0014">
+                        Reset by countries
+                    </button>
+                </div>
+                <div class="d-flex">
+                    <button type="button" class="btn btn-secondary mr-2" data-dismiss="modal" data-lang="close">
+                        Close
+                    </button>
+                    <button id="cs-save-change" type="button" class="btn btn-primary" data-dismiss="modal" data-lang="s_change">
+                        Save changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal color-gender -->
+<div class="modal fade color-gender" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle3"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle3" data-lang="gender">
+                    Gender
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="cs-gender" class="form-group row">
+                    <!--                    <div class="col-md-4">-->
+                    <!--                        <div class="input-group colorpicker-default colorpicker-element mb-2"-->
+                    <!--                             data-toggle="tooltip" title="Algeria"-->
+                    <!--                             data-colorpicker-id="1">-->
+                    <!--                            <div class="input-group-prepend">-->
+                    <!--                                                                <span class="input-group-text colorpicker-input-addon"-->
+                    <!--                                                                      tabindex="0"><i></i></span>-->
+                    <!--                            </div>-->
+                    <!--                            <div class="input-group-append flex-grow-1 flex-shrink-1 input-wd">-->
+                    <!--                                <span class="input-group-text input-minwd bg-white d-inline-block text-truncate font-12">Female</span>-->
+                    <!--                            </div>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div>
+                    <button id="cs-r-gender" type="button" class="btn btn-outline-secondary pull-left" data-lang="S0015">
+                        Reset
+                    </button>
+                </div>
+                <div class="d-flex">
+                    <button type="button" class="btn btn-secondary mr-2" data-dismiss="modal" data-lang="close">
+                        Close
+                    </button>
+                    <button id="cs-save-change-gender" type="button" class="btn btn-primary" data-dismiss="modal" data-lang="s_change">
+                        Save changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal color-age -->
+<div class="modal fade color-age" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle4"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle4" data-lang="patient_age">
+                    Patient Age
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group row mb-0">
+                    <label class="col-md-2 col-form-label">Age</label>
+                    <div class="col-md-8">
+                        <div class="d-flex justify-content-between pt-1">
+                            <div class="colorpicker-age-main colorpicker-element">
+                                <span class="input-group-text colorpicker-input-addon" tabindex="0"><i></i></span>
+                            </div>
+                            <div class="cs-select-age" style="width: 250px; height: 20px"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <a id="cs-age-add-item" href="javascript:void(0);" class="btn btn-info btn-sm"><i
+                                class="fa fa-plus"></i></a>
+                    </div>
+                    <div id="cs-age-error-tips" class="offset-md-2 col-md-10"
+                         style="font-size: 9pt; color: red; display: none">
+                        不能添加该配色，因为所选年龄范围与下面的存在重合的部分
+                    </div>
+                </div>
+                <div class="form-group row mb-0">
+                    <div class="offset-md-2 col-md-10">
+                        <div id="cs-age" class="d-flex flex-wrap my-2 row row-xs">
+                            <!--                            <div class="col-md-4">-->
+                            <!--                                <div class="input-group colorpicker-default colorpicker-element mb-2">-->
+                            <!--                                    <div class="input-group-prepend">-->
+                            <!--                                        <span class="input-group-text colorpicker-input-addon"><i></i></span>-->
+                            <!--                                    </div>-->
+                            <!--                                    <div class="input-group-append flex-grow-1 flex-shrink-1 input-wd">-->
+                            <!--                                        <span class="input-group-text input-minwd bg-white d-inline-block text-truncate font-12 px-2">-->
+                            <!--                                            10 ~ 27-->
+                            <!--                                            <span class="pl-1"><a href="javascript:void(0);" class="text-danger"><i-->
+                            <!--                                                    class="fa fa-times-circle"></i></a></span>-->
+                            <!--                                        </span>-->
+                            <!--                                    </div>-->
+                            <!--                                </div>-->
+                            <!--                            </div>-->
+                            <!-- <div class="border rounded p-1 m-1 font-12"><span>5 ~ 27</span> <span><a href="javascript:void(0);" class="text-danger"><i class="fa fa-times-circle"></i></a></span></div>
+                        <div class="border rounded p-1 m-1 font-12"><span>15 ~ 37</span> <span><a href="javascript:void(0);" class="text-danger"><i class="fa fa-times-circle"></i></a></span></div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div>
+                    <button id="cs-r-a" type="button" class="btn btn-outline-secondary pull-left" data-lang="S0015">
+                        Reset
+                    </button>
+                </div>
+                <div class="d-flex">
+                    <button type="button" class="btn btn-secondary mr-2" data-dismiss="modal" data-lang="close">
+                        Close
+                    </button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" id="cs-s-a" data-lang="s_change">
+                        Save changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal color-date -->
+<div class="modal fade color-date" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle" data-lang="collection_date">
+                    Collection date
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group row align-items-center justify-content-between mx-3">
+                    <div id="date-start" class="text-left">-</div>
+                    <div>
+                        <svg width="200" height="38" xmlns="http://www.w3.org/2000/svg">
+                            <defs id="color-plan-lg">
+                                <linearGradient id="Blues">
+                                    <stop stop-color="white" offset="0%"/>
+                                    <stop stop-color="blue" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="Greens">
+                                    <stop stop-color="white" offset="0%"/>
+                                    <stop stop-color="green" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="Oranges">
+                                    <stop stop-color="white" offset="0%"/>
+                                    <stop stop-color="orange" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="Purples">
+                                    <stop stop-color="white" offset="0%"/>
+                                    <stop stop-color="purple" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="Reds">
+                                    <stop stop-color="white" offset="0%"/>
+                                    <stop stop-color="red" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="BuGn">
+                                    <stop stop-color="blue" offset="0%"/>
+                                    <stop stop-color="green" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="BuPu">
+                                    <stop stop-color="blue" offset="0%"/>
+                                    <stop stop-color="purple" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="GnBu">
+                                    <stop stop-color="green" offset="0%"/>
+                                    <stop stop-color="blue" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="OrRd">
+                                    <stop stop-color="orange" offset="0%"/>
+                                    <stop stop-color="red" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="PuBu">
+                                    <stop stop-color="purple" offset="0%"/>
+                                    <stop stop-color="blue" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="PuRd">
+                                    <stop stop-color="purple" offset="0%"/>
+                                    <stop stop-color="red" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="PuBuGn">
+                                    <stop stop-color="purple" offset="0%"/>
+                                    <stop stop-color="blue" offset="50%"/>
+                                    <stop stop-color="green" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="RdYlBu">
+                                    <stop stop-color="red" offset="0%"/>
+                                    <stop stop-color="yellow" offset="50%"/>
+                                    <stop stop-color="blue" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="RdYlGn">
+                                    <stop stop-color="red" offset="0%"/>
+                                    <stop stop-color="yellow" offset="50%"/>
+                                    <stop stop-color="green" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="YlOrBr">
+                                    <stop stop-color="yellow" offset="0%"/>
+                                    <stop stop-color="orange" offset="50%"/>
+                                    <stop stop-color="brown" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="YlOrRd">
+                                    <stop stop-color="yellow" offset="0%"/>
+                                    <stop stop-color="orange" offset="50%"/>
+                                    <stop stop-color="red" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="Warm">
+                                    <stop stop-color="#703bad" offset="0%"/>
+                                    <stop stop-color="#cd36ac" offset="25%"/>
+                                    <stop stop-color="#ff4c78" offset="50%"/>
+                                    <stop stop-color="#ff793a" offset="75%"/>
+                                    <stop stop-color="#ff793a" offset="100%"/>
+                                </linearGradient>
+                                <linearGradient id="Cool">
+                                    <stop stop-color="#6d3daf" offset="0%"/>
+                                    <stop stop-color="#3d79e3" offset="25%"/>
+                                    <stop stop-color="#01b9d0" offset="50%"/>
+                                    <stop stop-color="#11ed84" offset="75%"/>
+                                    <stop stop-color="#a1f34b" offset="100%"/>
+                                </linearGradient>
+                            </defs>
+                            <rect id="cs-date-color-rect" x="10" y="10" rx="5" ry="5" width="190" height="20"/>
+                        </svg>
+                    </div>
+                    <div id="date-end" class="text-right">-</div>
+                </div>
+                <div class="form-group row mb-0">
+                    <label for="cs-date-color-select" class="col-md-2 col-form-label text-right">Plan</label>
+                    <div class="col-md-8">
+                        <select class="form-control" name="" id="cs-date-color-select">
+                            <option>RdYlBu</option>
+                            <option>RdYlGn</option>
+                            <option>Blues</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" data-lang="close">
+                    Close
+                </button>
+                <button id="cs-date-save" type="button" class="btn btn-primary" data-dismiss="modal" data-lang="s_change">
+                    Save changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal recolor -->
+<div class="modal fade recolor" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle5"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle5" data-lang="recolor">
+                    Recolor
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" hidden id="branch-recolor-id"/>
+                <div class="form-group row justify-content-center align-items-center mb-0">
+                    <div>
+                        <div class="colorpicker-recolor colorpicker-element ml-4">
+                            <span class="colorpicker-input-addon"><i style="height: 50px; width: 50px"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row justify-content-center align-items-center mb-0">
+                    <div class="mt-2">
+                        <div class="custom-control custom-checkbox custom-control-inline">
+                            <input type="checkbox" class="custom-control-input" id="cbk-apply-to-descendant"
+                                   checked/>
+                            <label class="custom-control-label" for="cbk-apply-to-descendant"
+                                   data-lang="aply_todesc">Apply to descendant nodes</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" data-lang="close">
+                    Close
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" id="recolor-save"
+                        data-lang="s_change">
+                    Save changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Annotation -->
+<div class="modal fade bd-example-modal-lg annotation" tabindex="-1" role="dialog"
+     aria-labelledby="exampleModalCenterTitle6" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle6" data-lang="anno">
+                    Annotation
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <label for="annotation-branch-id"></label>
+                <input hidden type="text" id="annotation-branch-id"/>
+                <div class="card">
+                    <div class="card-header pt-1">
+                        <ul class="nav nav-tabs card-header-tabs font-14">
+                            <li class="nav-item active">
+                                <a href="#annotation_sideward_clade" data-toggle="tab" aria-expanded="false"
+                                   class="nav-link active" data-lang="s_clade">
+                                    Sideward clade
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#annotation_internal_node_in_situ" data-toggle="tab" aria-expanded="true"
+                                   class="nav-link" data-lang="in_insitu">
+                                    Internal node in-situ
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#annotation_internal_node_to_leaf" data-toggle="tab" aria-expanded="false"
+                                   class="nav-link" data-lang="in_notol">
+                                    Internal node to leaf
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#annotation_leaf_name" data-toggle="tab" aria-expanded="false"
+                                   class="nav-link" data-lang="l_name">
+                                    Leaf name
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body p-2">
+                        <div class="tab-content">
+                            <div class="tab-pane show active" id="annotation_sideward_clade">
+                                <div class="row row-xs">
+                                    <div class="col-md-5">
+                                        <div class="card">
+                                            <div class="card-header font-weight-bold font-14 p-2" data-lang="para">
+                                                Parameters
+                                            </div>
+                                            <div class="card-body p-2">
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="l_width">
+                                                        Line width:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="line-width-select custom-select custom-select-sm">
+                                                            <option>1</option>
+                                                            <option>2</option>
+                                                            <option>3</option>
+                                                            <option>4</option>
+                                                            <option>5</option>
+                                                            <option>6</option>
+                                                            <option>7</option>
+                                                            <option>8</option>
+                                                            <option>9</option>
+                                                            <option selected>10</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="l_color">
+                                                        Line color:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <div
+                                                                class="colorpicker-line-color colorpicker-162 colorpicker-element mt-1">
+                                                            <span class="colorpicker-input-addon"><i></i></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="l_style">
+                                                        Line style:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="line-style-select custom-select custom-select-sm">
+                                                            <option value="round">Round</option>
+                                                            <option value="butt">Butt</option>
+                                                            <option value="square">Square</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="an_text">
+                                                        Anno text:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input type="text"
+                                                               class="anno-text form-control form-control-sm"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="text_color">
+                                                        Text color:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <div
+                                                                class="colorpicker-text-color colorpicker-162 colorpicker-element mt-1">
+                                                            <span class="colorpicker-input-addon"><i></i></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="text_style">
+                                                        Text style:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="text-style-select custom-select custom-select-sm">
+                                                            <option value="h" data-lang="horizon">
+                                                                Horizontal
+                                                            </option>
+                                                            <option value="v" data-lang="vertical">
+                                                                Vertical
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <!--                                                <div class="form-group row row-xs align-items-center mb-1">-->
+                                                <!--                                                    <div class="col-md-5">-->
+                                                <!--                                                        Text font:-->
+                                                <!--                                                    </div>-->
+                                                <!--                                                    <div class="col-md-7">-->
+                                                <!--                                                        <select class="custom-select custom-select-sm">-->
+                                                <!--                                                            <option value="Name">Arial</option>-->
+                                                <!--                                                        </select>-->
+                                                <!--                                                    </div>-->
+                                                <!--                                                </div>-->
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="f_style">
+                                                        Font style:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="font-style-select custom-select custom-select-sm">
+                                                            <option value="normal">Normal</option>
+                                                            <option value="bold">Bold</option>
+                                                            <option value="italic">Italic</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-0">
+                                                    <div class="col-md-5" data-lang="f_size">
+                                                        Font size:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="font-size-select custom-select custom-select-sm">
+                                                            <option>10</option>
+                                                            <option>11</option>
+                                                            <option>12</option>
+                                                            <option>13</option>
+                                                            <option>14</option>
+                                                            <option>15</option>
+                                                            <option>16</option>
+                                                            <option>17</option>
+                                                            <option>18</option>
+                                                            <option>19</option>
+                                                            <option>20</option>
+                                                            <option>21</option>
+                                                            <option>22</option>
+                                                            <option>23</option>
+                                                            <option>24</option>
+                                                            <option>25</option>
+                                                            <option>26</option>
+                                                            <option>27</option>
+                                                            <option>28</option>
+                                                            <option>29</option>
+                                                            <option>30</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="card" style="height: 100%">
+                                            <div class="card-header font-weight-bold font-14 p-2"
+                                                 data-lang="preview">
+                                                Preview
+                                            </div>
+                                            <div class="card-body text-center p-2">
+                                                <img src="assets/images/preview/PreView%20-%20Sideward%20clade.png"
+                                                     alt=""/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="annotation_internal_node_in_situ">
+                                <div class="row row-xs">
+                                    <div class="col-md-5">
+                                        <div class="card">
+                                            <div class="card-header font-weight-bold font-14 p-2" data-lang="para">
+                                                Parameters
+                                            </div>
+                                            <div class="card-body p-2">
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="s_style">
+                                                        Shape style:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="shape-style-select custom-select custom-select-sm">
+                                                            <option value="rectangle" data-lang="rectangle">
+                                                                Rectangle
+                                                            </option>
+                                                            <option value="circle" data-lang="circle">
+                                                                Circle
+                                                            </option>
+                                                            <option value="triangle" data-lang="triangle">
+                                                                Triangle
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="s_size">
+                                                        Shape size:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="shape-size-select custom-select custom-select-sm">
+                                                            <option>5</option>
+                                                            <option>6</option>
+                                                            <option>7</option>
+                                                            <option>8</option>
+                                                            <option>9</option>
+                                                            <option>10</option>
+                                                            <option>11</option>
+                                                            <option>12</option>
+                                                            <option>13</option>
+                                                            <option>14</option>
+                                                            <option>15</option>
+                                                            <option>16</option>
+                                                            <option>17</option>
+                                                            <option>18</option>
+                                                            <option>19</option>
+                                                            <option>20</option>
+                                                            <option>21</option>
+                                                            <option>22</option>
+                                                            <option>23</option>
+                                                            <option>24</option>
+                                                            <option>25</option>
+                                                            <option>26</option>
+                                                            <option>27</option>
+                                                            <option>28</option>
+                                                            <option>29</option>
+                                                            <option selected>30</option>
+                                                            <option>35</option>
+                                                            <option>40</option>
+                                                            <option>45</option>
+                                                            <option>50</option>
+                                                            <option>65</option>
+                                                            <option>100</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="s_color">
+                                                        Shape color:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <div
+                                                                class="colorpicker-shape-color colorpicker-162 colorpicker-element mt-1">
+                                                            <span class="colorpicker-input-addon"><i></i></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="an_text">
+                                                        Anno text:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input type="text"
+                                                               class="anno-text form-control form-control-sm"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="text_color">
+                                                        Text color:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <div
+                                                                class="colorpicker-text-color colorpicker-162 colorpicker-element mt-1">
+                                                            <span class="colorpicker-input-addon"><i></i></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!--                                                <div class="form-group row row-xs align-items-center mb-1">-->
+                                                <!--                                                    <div class="col-md-5">-->
+                                                <!--                                                        Text font:-->
+                                                <!--                                                    </div>-->
+                                                <!--                                                    <div class="col-md-7">-->
+                                                <!--                                                        <select class="custom-select custom-select-sm">-->
+                                                <!--                                                            <option value="Name">Arial</option>-->
+                                                <!--                                                        </select>-->
+                                                <!--                                                    </div>-->
+                                                <!--                                                </div>-->
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="f_style">
+                                                        Font style:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="font-style-select custom-select custom-select-sm">
+                                                            <option value="normal">Normal</option>
+                                                            <option value="bold">Bold</option>
+                                                            <option value="italic">Italic</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-0">
+                                                    <div class="col-md-5" data-lang="f_size">
+                                                        Font size:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="font-size-select custom-select custom-select-sm">
+                                                            <option>10</option>
+                                                            <option>11</option>
+                                                            <option>12</option>
+                                                            <option>13</option>
+                                                            <option>14</option>
+                                                            <option>15</option>
+                                                            <option>16</option>
+                                                            <option>17</option>
+                                                            <option>18</option>
+                                                            <option>19</option>
+                                                            <option>20</option>
+                                                            <option>21</option>
+                                                            <option>22</option>
+                                                            <option>23</option>
+                                                            <option>24</option>
+                                                            <option>25</option>
+                                                            <option>26</option>
+                                                            <option>27</option>
+                                                            <option>28</option>
+                                                            <option>29</option>
+                                                            <option>30</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="card" style="height: 100%">
+                                            <div class="card-header font-weight-bold font-14 p-2"
+                                                 data-lang="preview">
+                                                Preview
+                                            </div>
+                                            <div class="card-body text-center p-2">
+                                                <img src="assets/images/preview/PreView%20-%20Internal%20node%20in-situ.png"
+                                                     alt=""/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="annotation_internal_node_to_leaf">
+                                <div class="row row-xs">
+                                    <div class="col-md-5">
+                                        <div class="card">
+                                            <div class="card-header font-weight-bold font-14 p-2" data-lang="para">
+                                                Parameters
+                                            </div>
+                                            <div class="card-body p-2">
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="s_color">
+                                                        Shape color:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <div
+                                                                class="colorpicker-shape-color colorpicker-162 colorpicker-element mt-1">
+                                                            <span class="colorpicker-input-addon"><i></i></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="an_text">
+                                                        Anno text:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input type="text"
+                                                               class="anno-text form-control form-control-sm"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="text_color">
+                                                        Text color:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <div
+                                                                class="colorpicker-text-color colorpicker-162 colorpicker-element mt-1">
+                                                            <span class="colorpicker-input-addon"><i></i></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!--                                                <div class="form-group row row-xs align-items-center mb-1">-->
+                                                <!--                                                    <div class="col-md-5">-->
+                                                <!--                                                        Text font:-->
+                                                <!--                                                    </div>-->
+                                                <!--                                                    <div class="col-md-7">-->
+                                                <!--                                                        <select class="custom-select custom-select-sm">-->
+                                                <!--                                                            <option value="Name">Arial</option>-->
+                                                <!--                                                        </select>-->
+                                                <!--                                                    </div>-->
+                                                <!--                                                </div>-->
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="f_style">
+                                                        Font style:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="font-style-select custom-select custom-select-sm">
+                                                            <option value="normal">Normal</option>
+                                                            <option value="bold">Bold</option>
+                                                            <option value="italic">Italic</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row row-xs align-items-center mb-0">
+                                                    <div class="col-md-5" data-lang="f_size">
+                                                        Font size:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <select
+                                                                class="font-size-select custom-select custom-select-sm">
+                                                            <option>10</option>
+                                                            <option>11</option>
+                                                            <option>12</option>
+                                                            <option>13</option>
+                                                            <option>14</option>
+                                                            <option>15</option>
+                                                            <option>16</option>
+                                                            <option>17</option>
+                                                            <option>18</option>
+                                                            <option>19</option>
+                                                            <option>20</option>
+                                                            <option>21</option>
+                                                            <option>22</option>
+                                                            <option>23</option>
+                                                            <option>24</option>
+                                                            <option>25</option>
+                                                            <option>26</option>
+                                                            <option>27</option>
+                                                            <option>28</option>
+                                                            <option>29</option>
+                                                            <option>30</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="card" style="height: 100%">
+                                            <div class="card-header font-weight-bold font-14 p-2"
+                                                 data-lang="preview">
+                                                Preview
+                                            </div>
+                                            <div class="card-body text-center p-2">
+                                                <img src="assets/images/preview/PreView%20-%20Internal%20node%20to%20leaf.png"
+                                                     alt=""/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="annotation_leaf_name">
+                                <div class="row row-xs">
+                                    <div class="col-md-5">
+                                        <div class="card">
+                                            <div class="card-header font-weight-bold font-14 p-2" data-lang="para">
+                                                Parameters
+                                            </div>
+                                            <div class="card-body p-2">
+                                                <div class="form-group row row-xs align-items-center mb-1">
+                                                    <div class="col-md-5" data-lang="s_color">
+                                                        Shape color:
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <div
+                                                                class="colorpicker-shape-color colorpicker-162 colorpicker-element mt-1">
+                                                            <span class="colorpicker-input-addon"><i></i></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="card" style="height: 100%">
+                                            <div class="card-header font-weight-bold font-14 p-2"
+                                                 data-lang="preview">
+                                                Preview
+                                            </div>
+                                            <div class="card-body text-center p-2">
+                                                <img src="assets/images/preview/PreView%20-%20Sideward%20clade.png"
+                                                     alt=""/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" data-lang="close">
+                    Close
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" id="annotation-save"
+                        data-lang="s_change">
+                    Save changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 询问是否重新过滤 -->
+<div class="modal fade" id="dialog-ask-reFilter" tabindex="-1" role="dialog" aria-labelledby="dialog-ask-reFilter-title"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dialog-ask-reFilter-title">The search criteria has already been
+                    filtered</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                The search criteria has already been filtered, do you still want to execute the filtering process?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+                <button type="button" class="btn btn-primary" id="reFilter-yes" data-dismiss="modal">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal more information -->
+<div class="modal fade" id="dialog-more-information" tabindex="-1" role="dialog"
+     aria-labelledby="dialog-already-searched-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dialog-more-information-title" data-lang="S0020">More information</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="information-loading" class="justify-content-center" style="padding: 120px 0;display: flex">
+                    <div class="spinner-border" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+                <div id="information-data" style="display: none">
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 数据请求遮挡 -->
+<div class="modal" id="dialog-loading-hint" tabindex="-1" role="dialog"
+     data-backdrop="static"
+     aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="d-flex flex-column m-auto">
+                    <div class="d-flex flex-column m-auto justify-content-center" style="width: 300px;height: 100px">
+                        <div class="d-flex justify-content-center">
+                            <div class="page-loader__spinner"></div>
+                            <div id="loading-hint" class="d-flex align-items-center ml-2">Requesting...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Advanced setting  -->
+<div class="modal fade" id="dialog-advanced-setting" role="dialog"
+     aria-labelledby="dialog-already-searched-title" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dialog-advanced-setting-title">Advanced setting</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h6 class="text-muted font-weight-normal">
+                    Current Param:
+                </h6>
+                <textarea id="ad-cur-param" cols="" rows="12" class="w-100"></textarea>
+                <div id="ad-error-hint" style="color: red"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="ad-apply">Apply & Refresh</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="not-supported justify-content-center" style="display: none">
+    <h1 data-lang="browser_not_support">Oops! Browser not supported</h1>
+    To use Coronavirus Genome Browser, please use one of the following
+    browsers
+    <div style="margin-top: 10px">
+        <a href="https://www.google.com/intl/zh-CN/chrome/"><i class="fa fa-chrome" aria-hidden="true"></i>
+            Chrome</a>
+        <a href="https://www.mozilla.org/zh-CN/firefox/new/"><i class="fa fa-firefox" aria-hidden="true"></i>
+            FireFox</a>
+        <a href="https://www.apple.com/safari/"><i class="fa fa-safari" aria-hidden="true"></i> Safari</a>
+        <a href="https://www.microsoft.com/en-us/edge"><i class="fa fa-edge" aria-hidden="true"></i>
+            Edge</a>
+    </div>
+</div>
+<script src="assets/js/dependency/loglevel.min.js"></script>
+<script src="assets/js/dependency/jquery-3.5.1.min.js"></script>
+<script src="assets/js/dependency/jquery.ui.js"></script>
+<script src="assets/js/dependency/jquery.contextMenu.min.js"></script>
+<script src="assets/js/dependency/jquery.ui.position.js"></script>
+<script src="assets/js/dependency/jquery-resizable.min.js"></script>
+<script src="assets/js/dependency/jquery-i18n-properties-1.2.7/jquery.i18n.properties.min.js"></script>
+<script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/dependency/DateSlider.js"></script>
+<script src="assets/js/dependency/bootstrap-colorpicker.min.js"></script>
+<script src="assets/js/dependency/jszip/jszip.js"></script>
+<script src="assets/js/dependency/jszip/jszip-utils.js"></script>
+<script src="assets/js/dependency/d3-5.16.0/d3.min.js"></script>
+<script src="assets/js/dependency/d3-save-svg.min.js"></script>
+<script src="assets/js/env.js"></script>
+<script src="assets/js/intensify.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/event-bus.js"></script>
+<script src="assets/js/layouts/rectangular-layout.js"></script>
+<script src="assets/js/layouts/circular-layout.js"></script>
+<script src="assets/js/genome-browser.js"></script>
+<script src="assets/js/data-manager.js"></script>
+<script src="assets/js/layout-manager.js"></script>
+<script src="assets/js/control-ui.js"></script>
+<script src="assets/js/url-control.js"></script>
+<script src="assets/js/translator.js"></script>
+<script src="assets/js/lineage-tracing.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+
+    $(function () {
+        if ((!!window.ActiveXObject || "ActiveXObject" in window) || Utils.isIE()) {
+            $(".not-supported").css("display", "")
+            $("#page-loader").css("display", "none")
+            return
+        }
+        window.cgb = new App()
+        window.cgb.start()
+    })
+
+</script>
+</body>
+
+</html>
